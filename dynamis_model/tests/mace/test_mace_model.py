@@ -448,7 +448,9 @@ def load_and_validate_reference_artifact(
     artifact = torch.load(artifact_path, map_location="cpu", weights_only=False)
     metadata = artifact.get("metadata", {})
     expected_head = args.head_name or resolve_model_head_name(
-        load_raw_mace_model(args.model_family, args.model, "cpu")
+        load_raw_mace_model(
+            args.model_family, args.model, "cpu", enable_cueq=args.enable_cueq
+        )
         .to(dtype=COMPUTE_DTYPE)
         .eval(),
         args.head_name or None,

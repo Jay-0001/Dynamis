@@ -5,16 +5,6 @@
 #SBATCH --time=01:30:00
 set -euo pipefail
 source "${EXP2_SCRIPTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}/_mace_lib.sh"
-if [ "${MACE_IN_CONTAINER:-0}" != 1 ]; then
-    export EXP2_CUDA_HOME=/usr/local/cuda
-    NNODES="${SLURM_NNODES:?Slurm nodes required}"
-    unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK
-    srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
-        --container-image="$MACE_IMAGE" --container-mounts="$HOME:$HOME" \
-        --container-workdir="$REPO_ROOT" \
-        env MACE_IN_CONTAINER=1 bash "$SCRIPTS_DIR/run_mace_multi_node.sbatch" "$@"
-    exit $?
-fi
 exp2_check_venv
 exp2_export_runtime
 mace_require_model
@@ -33,7 +23,9 @@ MASTER_ADDR="$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n1)"
 MODEL="$(mace_model_spec)"
 mkdir -p "$RESULTS_DIR"
 echo "MACE E2E: xyz=$XYZ family=${EXP2_MACE_FAMILY:-off} model=$MODEL nodes=$NNODES W=$((NNODES*GPN))"
-"$TORCHRUN" --nnodes="$NNODES" --nproc-per-node="$GPN" \
+unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK
+srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
+    "$TORCHRUN" --nnodes="$NNODES" --nproc-per-node="$GPN" \
     --rdzv-backend=c10d --rdzv-endpoint="${MASTER_ADDR}:${EXP2_MASTER_PORT:-29530}" \
     --rdzv-id="${SLURM_JOB_ID}" \
     "$EXP_DIR/drivers/run_mace_scaling.py" --input "$XYZ" \
