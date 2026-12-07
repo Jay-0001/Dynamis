@@ -8,22 +8,27 @@ The branch is `Primary-E2E-MACE`. Every `sbatch` below launches one cell.
 
 The old MACE venv contains native Dynamis extensions from an earlier adapter.
 The current exchanger and state packages have changed, so build a separate
-Python 3.12 / Torch CUDA 13 environment for this checkout. This preserves ORB's
-venv and uses its compiler/CUDA bootstrap. The script reinstalls all four
-Dynamis packages in dependency order, installs CuEq CUDA 13 wheels, caches
-OFF24 Medium, and resolves Medium MPA for fallback runs. GPU kernels still need
+Python 3.12 / Torch CUDA 13 environment for this checkout. Download the two
+checkpoint files on the login node; this step does not compile anything.
+Submit the environment build through the shared Slurm wrapper so all package
+installation and native compilation run on an allocated Beta compute node.
+The build script refuses to run without `SLURM_JOB_ID`. GPU kernels still need
 an allocated Beta node to validate.
 
 ```bash
 cd ~/Dynamis
 git switch Primary-E2E-MACE
-bash experiments/exp2_scaling/scripts/setup_mace_env.sh
+bash experiments/exp2_scaling/scripts/cache_mace_checkpoints.sh
+cd experiments/exp2_scaling
+bash scripts/sbatch_submit.sh --job-name=mace-env-build --time=02:00:00 \
+    scripts/build_mace_env.sbatch
 ```
 
-Set `EXP2_CUDA_HOME`, `EXP2_ACCOUNT`, or `EXP2_MACE_VENV` before the build if
-your Beta paths differ from `cluster.env`. Keep the resulting environment for
-all cells in this campaign; rebuild after changes to the C++ extensions or
-their Python interfaces. The build script is safe to rerun for this branch.
+Wait for the build job to pass before queuing parity probes. Set
+`EXP2_CUDA_HOME`, `EXP2_ACCOUNT`, or `EXP2_MACE_VENV` before submission if your
+Beta paths differ from `cluster.env`. Keep the resulting environment for all
+cells in this campaign; rebuild after changes to the C++ extensions or their
+Python interfaces.
 
 ## Datasets and checkpoint
 
@@ -31,6 +36,7 @@ Use the MD5-checked Zenodo datasets or point `EXP2_DATASETS_ROOT` to the shared
 directory. The examples assume the repository dataset layout:
 
 ```bash
+cd ~/Dynamis
 bash experiments/exp_datasets/scripts/download_zenodo.sh ch4_o2 2w49
 export EXP2_DATASETS_ROOT="$PWD/experiments/exp_datasets/zenodo"
 export CH4_8K="$EXP2_DATASETS_ROOT/ch4_o2/ch4_8001_splited.xyz"
@@ -49,6 +55,7 @@ single-GPU parity reference. Run OFF24 first for each file:
 
 ```bash
 export MACE_OFF24_FILE="$HOME/.cache/mace/MACE-OFF24_medium.model"
+export MACE_MPA_FILE="$HOME/.cache/mace/mace-mpa-0-medium.model"
 export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
 export W49_VAC_PROBE="$PWD/experiments/exp2_scaling/results/probes/2w49_vacuum_512.xyz"
 export W49_SOL_PROBE="$PWD/experiments/exp2_scaling/results/probes/2w49_solvated_512.xyz"
@@ -61,13 +68,13 @@ export W49_SOL_PROBE="$PWD/experiments/exp2_scaling/results/probes/2w49_solvated
 ```
 
 If OFF24 lacks a species, rerun that file's preflight with `--model-family mp
---model medium-mpa-0`, then use `EXP2_MACE_FAMILY=mp` for its parity and timing
+--model "$MACE_MPA_FILE"`, then use `EXP2_MACE_FAMILY=mp` for its parity and timing
 jobs. If neither model can run it, hold that file. Do not run the strained
 2W49 XYZ.
 
 ```bash
 "$PWD/.venv-mace-exp2/bin/python" experiments/exp2_scaling/scripts/preflight_mace_xyz.py \
-    "$W49_VAC" --model-family mp --model medium-mpa-0 \
+    "$W49_VAC" --model-family mp --model "$MACE_MPA_FILE" \
     --sample-out "$W49_VAC_PROBE"
 ```
 

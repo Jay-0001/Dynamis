@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
-# Build a fresh MACE CuEq environment against the current checkout on Empire Beta.
+# Build a fresh MACE CuEq environment inside an Empire Beta allocation.
 set -euo pipefail
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_mace_lib.sh"
+test -n "${SLURM_JOB_ID:-}" || {
+    echo "Refusing to build on a login node. Submit scripts/build_mace_env.sbatch." >&2
+    exit 1
+}
+test -s "$MACE_OFF24_FILE" || { echo "OFF24 checkpoint missing: $MACE_OFF24_FILE" >&2; exit 1; }
+test -s "$MACE_MPA_FILE" || { echo "MPA checkpoint missing: $MACE_MPA_FILE" >&2; exit 1; }
 exp2_export_cuda
 command -v "$EXP2_UV" >/dev/null || { echo "uv is required" >&2; exit 1; }
 test -x "$EXP2_CUDA_HOME/bin/nvcc" || { echo "CUDA toolkit missing: $EXP2_CUDA_HOME" >&2; exit 1; }
@@ -38,22 +44,11 @@ cd "$REPO_ROOT"
 "$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis_model -e './dynamis_model[mace-cueq-cu13]'
 "$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis -e ./dynamis
 
-# Download once on the login node; compute jobs use this local checkpoint.
-"$PY" - "$MACE_OFF24_URL" "$MACE_OFF24_FILE" <<'PY'
-import hashlib, pathlib, sys, urllib.request
-url, dest = sys.argv[1:]
-path = pathlib.Path(dest)
-path.parent.mkdir(parents=True, exist_ok=True)
-if not path.is_file():
-    tmp = path.with_suffix(path.suffix + '.partial')
-    urllib.request.urlretrieve(url, tmp)
-    tmp.replace(path)
-print(f'OFF24 {path} sha256={hashlib.sha256(path.read_bytes()).hexdigest()}')
-PY
-
-"$PY" - <<'PY'
+# Check the login-node-cached MPA checkpoint without downloading on compute.
+"$PY" - "$MACE_MPA_FILE" <<'PY'
+import sys
 from mace.calculators import mace_mp
-model = mace_mp(model='medium-mpa-0', device='cpu', return_raw_model=True)
+model = mace_mp(model=sys.argv[1], device='cpu', return_raw_model=True)
 print(f'MPA medium cached/loaded: cutoff={float(model.r_max)}')
 PY
 
