@@ -2,6 +2,7 @@
 # MACE-specific environment layered on the shared exp2 cluster setup.
 _MACE_SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$_MACE_SCRIPTS/_lib.sh"
+RESULTS_DIR="${EXP2_MACE_RESULTS_DIR:-$EXP_DIR/results_local_cuda}"
 VENV="${EXP2_MACE_VENV:-$REPO_ROOT/.venv-mace-exp2-local-cuda}"
 PY="$VENV/bin/python"
 TORCHRUN="$VENV/bin/torchrun"
