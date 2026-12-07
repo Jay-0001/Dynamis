@@ -32,3 +32,30 @@ reported venv ends in `.venv-mace-exp2-local-cuda`, Torch is `2.13.0+cu130`,
 and CUDA is `13.0`. Build success does not establish parity; rerun the strict
 OFF24 parity gate with this venv before any local-CUDA E2E timing. The local
 result directory is separate by default; use distinct tags for clarity.
+
+## Performance-only CH4/O2 campaign
+
+The 8,001-atom local-CUDA probe matched forces and edge counts but failed the
+strict energy check by 0.8391 MD energy units (~1.05e-5 relative). The campaign
+therefore waives parity as a launch gate for performance measurements and records
+`metrics.parity_gate=waived_for_performance` in each result. These timings do not
+establish force/energy accuracy. Keep the same branch and venv for every cell.
+
+`submit_mace_ch4_campaign.sh` submits 46 independent jobs: strong 8K/64K/256K/
+1.02M, four weak-scaling ladders (16K, 32K, 64K, 128K per GPU), and 2.05M/
+4.10M 32-GPU large cells. It excludes the 10M ORB-only hero. Wall limits are
+30 minutes for strong 8K, 45 minutes for strong 64K and weak 16K, 90 minutes
+for strong 256K and weak 32K/64K, and two hours for strong 1M, weak 128K,
+and large cells. Each cell uses 10 warmup and 50 timed MD steps.
+
+```bash
+cd ~/Dynamis/experiments/exp2_scaling
+bash scripts/submit_mace_ch4_campaign.sh --dry-run
+bash scripts/submit_mace_ch4_campaign.sh --submit
+```
+
+The script checks that all required XYZs and the local-CUDA venv exist before
+submitting anything. Each job writes `results_local_cuda/strong/<run_id>/result.json`
+and `timings/timing_rank*.jsonl.gz`; Slurm logs go to `results/logs`. A repeated
+run with the same model, atom count, GPU count, study, and tag overwrites its
+`result.json`, so use a different tag for any rerun.

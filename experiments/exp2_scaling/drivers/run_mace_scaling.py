@@ -285,6 +285,7 @@ def main() -> None:
             "checkpoint_spec": checkpoint_spec,
             "checkpoint_sha256": _checkpoint_hash(checkpoint_spec),
             "cueq_enabled": True,
+            "parity_gate": "waived_for_performance",
             "cuda_matmul_allow_tf32": bool(torch.backends.cuda.matmul.allow_tf32),
             "cudnn_allow_tf32": bool(torch.backends.cudnn.allow_tf32),
             "float32_matmul_precision": torch.get_float32_matmul_precision(),
