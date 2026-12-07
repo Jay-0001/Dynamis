@@ -1,0 +1,9 @@
+Building MACE with local toolkit /mnt/home/jsaravanan/cuda/13.0.3
+Using uv: /mnt/home/jsaravanan/.local/bin/uv
+CUDA toolkit: /mnt/home/jsaravanan/cuda/13.0.3 (Build cuda_13.0.r13.0/compiler.36424714_0)
+Campaign Torch verified: 2.13.0+cu130, CUDA 13.0
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+MPA medium cached/loaded: cutoff=6.0
+torch=2.13.0+cu130 cuda=13.0 MACE/CuEq/Dynamis imports OK
+Built MACE environment: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda
+GPU CuEq kernel and parity checks still require a Beta allocation.
