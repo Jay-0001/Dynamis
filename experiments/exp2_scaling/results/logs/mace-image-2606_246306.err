@@ -1,0 +1,2 @@
+pyxis: importing docker image: nvcr.io#nvidia/pytorch:26.06-py3
+pyxis: imported docker image: nvcr.io#nvidia/pytorch:26.06-py3

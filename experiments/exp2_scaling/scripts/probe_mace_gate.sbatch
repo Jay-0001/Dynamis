@@ -2,7 +2,7 @@
 # One strict standalone-vs-two-rank CuEq parity probe per allocation.
 # Argument: builtin (default) or path to a representative XYZ.
 #SBATCH --job-name=mace-parity
-#SBATCH --time=00:30:00
+#SBATCH --time=00:10:00
 set -euo pipefail
 source "${EXP2_SCRIPTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}/_mace_lib.sh"
 mace_container_single "$SCRIPTS_DIR/probe_mace_gate.sbatch" "$@"

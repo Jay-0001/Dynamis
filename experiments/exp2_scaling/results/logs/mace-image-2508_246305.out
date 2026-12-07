@@ -1,0 +1,18 @@
+Probing image=nvcr.io#nvidia/pytorch:25.08-py3 repo=/mnt/home/jsaravanan/Dynamis
+{
+  "architecture": "aarch64",
+  "python": "3.12.3",
+  "torch": "2.8.0a0+34c6371d24.nv25.08",
+  "torch_cuda": "13.0",
+  "cuda_available": true,
+  "nvcc": "/usr/local/cuda/bin/nvcc",
+  "nvcc_version": "Build cuda_13.0.r13.0/compiler.36260728_0",
+  "mace_torch": null,
+  "cuequivariance": null,
+  "cuequivariance_torch": null,
+  "cuequivariance_ops_cu13": null,
+  "cuequivariance_ops_torch_cu13": null,
+  "base_build_ready": true,
+  "campaign_torch_exact": false
+}
+Image toolchain is usable, but campaign Torch 2.13.0/cu130 needs a separate venv.

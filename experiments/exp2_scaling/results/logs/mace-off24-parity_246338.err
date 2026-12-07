@@ -1,0 +1,4 @@
+pyxis: importing docker image: nvcr.io#nvidia/pytorch:25.08-py3
+pyxis: imported docker image: nvcr.io#nvidia/pytorch:25.08-py3
+bash: /var/spool/slurmd/job246338/slurm_script: No such file or directory
+srun: error: b2-12-s1-dgx-02-c02: task 0: Exited with exit code 127
