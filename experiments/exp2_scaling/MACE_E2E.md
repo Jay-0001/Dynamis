@@ -3,6 +3,9 @@
 Run these commands from the fork checkout on Beta. This campaign uses the
 current shared exchanger and the same `bench_common.py` timing format as ORB.
 The branch is `Primary-E2E-MACE`. Every `sbatch` below launches one cell.
+MACE parity and scaling jobs use the same 25.08 Pyxis image as the successful
+build; the venv, checkpoints, datasets, and results are accessed through the
+home-directory mount. Do not run that venv on the login node.
 
 ## Container compatibility probe
 
@@ -95,12 +98,11 @@ export MACE_MPA_FILE="$HOME/.cache/mace/mace-mpa-0-medium.model"
 export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
 export W49_VAC_PROBE="$PWD/experiments/exp2_scaling/results/probes/2w49_vacuum_512.xyz"
 export W49_SOL_PROBE="$PWD/experiments/exp2_scaling/results/probes/2w49_solvated_512.xyz"
-"$PWD/.venv-mace-exp2/bin/python" experiments/exp2_scaling/scripts/preflight_mace_xyz.py \
-    "$W49_VAC" --model-family off --model "$MACE_OFF24_FILE" \
-    --sample-out "$W49_VAC_PROBE"
-"$PWD/.venv-mace-exp2/bin/python" experiments/exp2_scaling/scripts/preflight_mace_xyz.py \
-    "$W49_SOL" --model-family off --model "$MACE_OFF24_FILE" \
-    --sample-out "$W49_SOL_PROBE"
+cd experiments/exp2_scaling
+scripts/sbatch_submit.sh --test --job-name=mace-off24-2w49-vac-xyz \
+    scripts/preflight_mace_xyz.sbatch "$W49_VAC" "$W49_VAC_PROBE"
+scripts/sbatch_submit.sh --test --job-name=mace-off24-2w49-sol-xyz \
+    scripts/preflight_mace_xyz.sbatch "$W49_SOL" "$W49_SOL_PROBE"
 ```
 
 If OFF24 lacks a species, rerun that file's preflight with `--model-family mp
@@ -109,9 +111,10 @@ jobs. If neither model can run it, hold that file. Do not run the strained
 2W49 XYZ.
 
 ```bash
-"$PWD/.venv-mace-exp2/bin/python" experiments/exp2_scaling/scripts/preflight_mace_xyz.py \
-    "$W49_VAC" --model-family mp --model "$MACE_MPA_FILE" \
-    --sample-out "$W49_VAC_PROBE"
+export EXP2_MACE_FAMILY=mp
+scripts/sbatch_submit.sh --test --job-name=mace-mpa-2w49-vac-xyz \
+    scripts/preflight_mace_xyz.sbatch "$W49_VAC" "$W49_VAC_PROBE"
+unset EXP2_MACE_FAMILY
 ```
 
 ## Strict launch gate
