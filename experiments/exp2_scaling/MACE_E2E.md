@@ -4,6 +4,29 @@ Run these commands from the fork checkout on Beta. This campaign uses the
 current shared exchanger and the same `bench_common.py` timing format as ORB.
 The branch is `Primary-E2E-MACE`. Every `sbatch` below launches one cell.
 
+## Container compatibility probe
+
+The earlier MACE Beta jobs used NVIDIA Pyxis containers, while the current
+venv build expects a host CUDA toolkit at `EXP2_CUDA_HOME`. Before changing
+the build path, probe one image per allocation. The probe is read-only and
+reports ARM64, Python, Torch, CUDA, `nvcc`, and installed CuEq versions. It
+does not install packages or create a venv. The 25.08 image is the previously
+used baseline; 26.06 ships a Torch 2.13 development build but uses CUDA 13.3.
+Neither image is assumed to match the campaign's exact Torch 2.13.0/cu130
+pin until the job log confirms it.
+
+```bash
+cd ~/Dynamis/experiments/exp2_scaling
+scripts/sbatch_submit.sh --test --time=00:30:00 --job-name=mace-image-2508 \
+    scripts/probe_mace_container.sbatch nvcr.io#nvidia/pytorch:25.08-py3
+scripts/sbatch_submit.sh --test --time=00:30:00 --job-name=mace-image-2606 \
+    scripts/probe_mace_container.sbatch nvcr.io#nvidia/pytorch:26.06-py3
+```
+
+Inspect `results/logs/mace-image-*.out` and `.err`. If 26.06 cannot launch on
+Beta, the known 25.08 image still provides a CUDA development toolkit; build
+an isolated campaign venv with the pinned Torch wheel inside that container.
+
 ## Build once after syncing this branch
 
 The old MACE venv contains native Dynamis extensions from an earlier adapter.
