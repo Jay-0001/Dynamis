@@ -1,8 +1,10 @@
 datasets/
-results/
+results/*
+!results/logs/
+results/logs/*
+!results/logs/*.out
+!results/logs/*.err
 results_*/
-*.out
-*.err
 cluster.local.env
 __pycache__/
 *.pyc

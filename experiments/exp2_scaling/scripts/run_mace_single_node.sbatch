@@ -5,7 +5,7 @@
 #SBATCH --time=01:30:00
 set -euo pipefail
 source "${EXP2_SCRIPTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}/_mace_lib.sh"
-mace_container_single "$0" "$@"
+mace_container_single "$SCRIPTS_DIR/run_mace_single_node.sbatch" "$@"
 exp2_check_venv
 exp2_export_runtime
 mace_require_model

@@ -5,7 +5,7 @@
 #SBATCH --time=00:30:00
 set -euo pipefail
 source "${EXP2_SCRIPTS_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)}/_mace_lib.sh"
-mace_container_single "$0" "$@"
+mace_container_single "$SCRIPTS_DIR/preflight_mace_xyz.sbatch" "$@"
 exp2_check_venv
 mace_require_model
 XYZ="${1:?XYZ path required}"

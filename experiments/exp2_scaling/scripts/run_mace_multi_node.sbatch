@@ -12,7 +12,7 @@ if [ "${MACE_IN_CONTAINER:-0}" != 1 ]; then
     srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
         --container-image="$MACE_IMAGE" --container-mounts="$HOME:$HOME" \
         --container-workdir="$REPO_ROOT" \
-        env MACE_IN_CONTAINER=1 bash "$0" "$@"
+        env MACE_IN_CONTAINER=1 bash "$SCRIPTS_DIR/run_mace_multi_node.sbatch" "$@"
     exit $?
 fi
 exp2_check_venv
