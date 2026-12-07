@@ -71,18 +71,29 @@ before submitting another build job.
 
 ## Datasets and checkpoint
 
-Use the MD5-checked Zenodo datasets or point `EXP2_DATASETS_ROOT` to the shared
-directory. The examples assume the repository dataset layout:
+The exact `ch4_8001_splited.xyz` ladder is supplied by the Zenodo `ch4_o2`
+archive. The local `03_generate_ch4.py` generator instead writes names such as
+`ch4_8k_splited.xyz`; it is a separate baseline and does not create the path
+used below. Obtain the archive on the login node (no GPU allocation), or copy
+the existing shared files into the same layout:
 
 ```bash
 cd ~/Dynamis
 bash experiments/exp_datasets/scripts/download_zenodo.sh ch4_o2 2w49
+# Alternative to downloading ch4_o2 again when the shared Beta copy is available:
+# mkdir -p experiments/exp_datasets/zenodo/ch4_o2
+# cp -a /projects/bcpt/distnnp/data/ch4_o2/. experiments/exp_datasets/zenodo/ch4_o2/
+# cmp /projects/bcpt/distnnp/data/ch4_o2/ch4_8001_splited.xyz \
+#     experiments/exp_datasets/zenodo/ch4_o2/ch4_8001_splited.xyz
 export EXP2_DATASETS_ROOT="$PWD/experiments/exp_datasets/zenodo"
 export CH4_8K="$EXP2_DATASETS_ROOT/ch4_o2/ch4_8001_splited.xyz"
 export CH4_32K="$EXP2_DATASETS_ROOT/ch4_o2/ch4_32004_splited.xyz"
 export CH4_64K="$EXP2_DATASETS_ROOT/ch4_o2/ch4_63999_splited.xyz"
 export W49_VAC="$EXP2_DATASETS_ROOT/2w49/2w49_vacuum_openmm.xyz"
 export W49_SOL="$EXP2_DATASETS_ROOT/2w49/2w49_solvated_openmm.xyz"
+for xyz in "$CH4_8K" "$CH4_32K" "$CH4_64K" "$W49_VAC" "$W49_SOL"; do
+    test -s "$xyz" || { echo "Missing XYZ: $xyz" >&2; exit 1; }
+done
 head -n 2 "$CH4_8K"
 sha256sum "$CH4_8K" "$W49_VAC" "$W49_SOL"
 ```

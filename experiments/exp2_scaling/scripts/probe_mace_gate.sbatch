@@ -19,7 +19,7 @@ OUT="$RESULTS_DIR/probes/mace_${FAMILY}_${SLURM_JOB_ID}"
 mkdir -p "$OUT"
 EXTRA=()
 if [ "$INPUT" != builtin ]; then
-    test -f "$INPUT" || { echo "Missing XYZ: $INPUT" >&2; exit 1; }
+    test -f "$INPUT" || { echo "Missing XYZ: $INPUT (fetch ch4_o2 with experiments/exp_datasets/scripts/download_zenodo.sh, or copy the shared dataset)" >&2; exit 1; }
     EXTRA=(--xyz-path "$INPUT")
 fi
 echo "MACE CuEq parity: family=$FAMILY model=$MODEL input=$INPUT output=$OUT"
