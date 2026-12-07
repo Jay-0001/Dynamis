@@ -17,12 +17,22 @@ if ! command -v "$EXP2_UV" >/dev/null 2>&1; then
 fi
 echo "Using uv: $(command -v "$EXP2_UV")"
 test -x "$EXP2_CUDA_HOME/bin/nvcc" || { echo "CUDA toolkit missing: $EXP2_CUDA_HOME" >&2; exit 1; }
+echo "CUDA toolkit: $EXP2_CUDA_HOME ($("$EXP2_CUDA_HOME/bin/nvcc" --version | tail -n 1))"
 
 if [ ! -x "$PY" ]; then
     "$EXP2_UV" venv --python "$EXP2_PYTHON" "$VENV"
 fi
 source "$VENV/bin/activate"
 "$EXP2_UV" pip install "torch==$EXP2_TORCH_VERSION" --index-url "$EXP2_TORCH_INDEX"
+"$PY" - <<'PY'
+import os
+import torch
+expected = os.environ.get('EXP2_TORCH_VERSION', '2.13.0')
+assert torch.__version__.split('+')[0] == expected, (torch.__version__, expected)
+assert torch.version.cuda == '13.0', torch.version.cuda
+assert torch.cuda.is_available(), 'container GPU unavailable to campaign Torch'
+print(f'Campaign Torch verified: {torch.__version__}, CUDA {torch.version.cuda}')
+PY
 # Match the CUDA-header bridge used by setup_orb_env.sh on Grace-Blackwell.
 TORCH_NVIDIA="$("$PY" -c 'import nvidia,os; print(os.path.join(list(nvidia.__path__)[0],"cu13"))' 2>/dev/null || true)"
 if [ -d "$TORCH_NVIDIA/include" ]; then

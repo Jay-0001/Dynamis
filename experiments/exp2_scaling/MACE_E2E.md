@@ -6,14 +6,15 @@ The branch is `Primary-E2E-MACE`. Every `sbatch` below launches one cell.
 
 ## Container compatibility probe
 
-The earlier MACE Beta jobs used NVIDIA Pyxis containers, while the current
-venv build expects a host CUDA toolkit at `EXP2_CUDA_HOME`. Before changing
-the build path, probe one image per allocation. The probe is read-only and
+The earlier MACE Beta jobs used NVIDIA Pyxis containers. Probe one image per
+allocation. The probe is read-only and
 reports ARM64, Python, Torch, CUDA, `nvcc`, and installed CuEq versions. It
 does not install packages or create a venv. The 25.08 image is the previously
 used baseline; 26.06 ships a Torch 2.13 development build but uses CUDA 13.3.
-Neither image is assumed to match the campaign's exact Torch 2.13.0/cu130
-pin until the job log confirms it.
+Both images were confirmed on Beta. The 25.08 image has ARM64, Python 3.12,
+GPU access, and a CUDA 13.0 toolkit. Its bundled Torch 2.8 is superseded in
+an isolated venv by the campaign's exact Torch 2.13.0/cu130 wheel. The 26.06
+image has a CUDA 13.3 toolkit and is not the build base for this campaign.
 
 ```bash
 cd ~/Dynamis/experiments/exp2_scaling
@@ -23,9 +24,7 @@ scripts/sbatch_submit.sh --test --time=00:30:00 --job-name=mace-image-2606 \
     scripts/probe_mace_container.sbatch nvcr.io#nvidia/pytorch:26.06-py3
 ```
 
-Inspect `results/logs/mace-image-*.out` and `.err`. If 26.06 cannot launch on
-Beta, the known 25.08 image still provides a CUDA development toolkit; build
-an isolated campaign venv with the pinned Torch wheel inside that container.
+Inspect `results/logs/mace-image-*.out` and `.err` for subsequent image checks.
 
 ## Build once after syncing this branch
 
@@ -34,7 +33,9 @@ The current exchanger and state packages have changed, so build a separate
 Python 3.12 / Torch CUDA 13 environment for this checkout. Download the two
 checkpoint files on the login node; this step does not compile anything.
 Submit the environment build through the shared Slurm wrapper so all package
-installation and native compilation run on an allocated Beta compute node.
+installation and native compilation run inside `nvcr.io#nvidia/pytorch:25.08-py3`
+on an allocated Beta compute node. The build mounts your home directory, so
+the venv and cached checkpoints persist after the job ends.
 The build script refuses to run without `SLURM_JOB_ID`. GPU kernels still need
 an allocated Beta node to validate.
 
@@ -42,23 +43,21 @@ an allocated Beta node to validate.
 cd ~/Dynamis
 git switch Primary-E2E-MACE
 bash experiments/exp2_scaling/scripts/cache_mace_checkpoints.sh
-bash experiments/exp2_scaling/scripts/preflight_mace_build.sh
 cd experiments/exp2_scaling
 scripts/sbatch_submit.sh --job-name=mace-env-build --time=02:00:00 \
     scripts/build_mace_env.sbatch
 ```
 
 Wait for the build job to pass before queuing parity probes. Set
-`EXP2_CUDA_HOME`, `EXP2_ACCOUNT`, or `EXP2_MACE_VENV` before submission if your
-Beta paths differ from `cluster.env`. Keep the resulting environment for all
+`EXP2_ACCOUNT` or `EXP2_MACE_VENV` before submission if your
+Beta paths differ from `cluster.env`. The build uses `/usr/local/cuda` from
+the image, so no host CUDA toolkit is required. Keep the resulting environment for all
 cells in this campaign; rebuild after changes to the C++ extensions or their
 Python interfaces.
 
-The read-only preflight checks `uv`, the configured CUDA `nvcc`, and both
-checkpoint files without requesting GPUs. If CUDA is elsewhere, set
-`EXP2_CUDA_HOME=/actual/toolkit/root` in `cluster.local.env` and rerun it.
-Login visibility is a prerequisite check; a successful compute-node build
-still provides the definitive environment validation.
+The old login-node preflight checks host CUDA and is not applicable to this
+container build. Confirm `uv` and the two checkpoint files on the login node;
+the build job validates the image toolkit and pinned Torch on the compute node.
 
 If the build log says `uv not found`, check `command -v uv` and
 `ls -l "$HOME/.local/bin/uv"` on the login node. The common `cluster.env`
