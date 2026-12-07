@@ -19,6 +19,7 @@ an allocated Beta node to validate.
 cd ~/Dynamis
 git switch Primary-E2E-MACE
 bash experiments/exp2_scaling/scripts/cache_mace_checkpoints.sh
+bash experiments/exp2_scaling/scripts/preflight_mace_build.sh
 cd experiments/exp2_scaling
 scripts/sbatch_submit.sh --job-name=mace-env-build --time=02:00:00 \
     scripts/build_mace_env.sbatch
@@ -29,6 +30,12 @@ Wait for the build job to pass before queuing parity probes. Set
 Beta paths differ from `cluster.env`. Keep the resulting environment for all
 cells in this campaign; rebuild after changes to the C++ extensions or their
 Python interfaces.
+
+The read-only preflight checks `uv`, the configured CUDA `nvcc`, and both
+checkpoint files without requesting GPUs. If CUDA is elsewhere, set
+`EXP2_CUDA_HOME=/actual/toolkit/root` in `cluster.local.env` and rerun it.
+Login visibility is a prerequisite check; a successful compute-node build
+still provides the definitive environment validation.
 
 If the build log says `uv not found`, check `command -v uv` and
 `ls -l "$HOME/.local/bin/uv"` on the login node. The common `cluster.env`
