@@ -448,7 +448,9 @@ def load_and_validate_reference_artifact(
     artifact = torch.load(artifact_path, map_location="cpu", weights_only=False)
     metadata = artifact.get("metadata", {})
     expected_head = args.head_name or resolve_model_head_name(
-        load_raw_mace_model(args.model_family, args.model, "cpu")
+        load_raw_mace_model(
+            args.model_family, args.model, "cpu", enable_cueq=args.enable_cueq
+        )
         .to(dtype=COMPUTE_DTYPE)
         .eval(),
         args.head_name or None,
@@ -466,8 +468,21 @@ def load_and_validate_reference_artifact(
             f"got {metadata.get('artifact_version')!r}."
         )
     if metadata.get("signature") != expected_signature:
+        expected_source = raw.get("source_path", f"builtin://{raw['name']}")
         raise ValueError(
-            "Reference artifact is stale or incompatible with the requested system/model."
+            "Reference artifact is stale or incompatible with the requested system/model. "
+            f"artifact_signature={metadata.get('signature')!r}, "
+            f"expected_signature={expected_signature!r}, "
+            f"artifact_identity={{'system': {metadata.get('system_name')!r}, "
+            f"'source': {metadata.get('source_path')!r}, "
+            f"'family': {metadata.get('model_family')!r}, "
+            f"'model': {metadata.get('model_name')!r}, "
+            f"'head': {metadata.get('head_name')!r}, "
+            f"'cueq': {metadata.get('enable_cueq')!r}}}, "
+            f"requested_identity={{'system': {raw['name']!r}, "
+            f"'source': {expected_source!r}, "
+            f"'family': {args.model_family!r}, 'model': {args.model!r}, "
+            f"'head': {expected_head!r}, 'cueq': {args.enable_cueq!r}}}."
         )
     reference = artifact.get("reference", {})
     required_reference_keys = {
