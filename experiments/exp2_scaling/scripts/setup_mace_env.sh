@@ -1,0 +1,70 @@
+#!/usr/bin/env bash
+# Build a fresh MACE CuEq environment against the current checkout on Empire Beta.
+set -euo pipefail
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/_mace_lib.sh"
+exp2_export_cuda
+command -v "$EXP2_UV" >/dev/null || { echo "uv is required" >&2; exit 1; }
+test -x "$EXP2_CUDA_HOME/bin/nvcc" || { echo "CUDA toolkit missing: $EXP2_CUDA_HOME" >&2; exit 1; }
+
+if [ ! -x "$PY" ]; then
+    "$EXP2_UV" venv --python "$EXP2_PYTHON" "$VENV"
+fi
+source "$VENV/bin/activate"
+"$EXP2_UV" pip install "torch==$EXP2_TORCH_VERSION" --index-url "$EXP2_TORCH_INDEX"
+# Match the CUDA-header bridge used by setup_orb_env.sh on Grace-Blackwell.
+TORCH_NVIDIA="$("$PY" -c 'import nvidia,os; print(os.path.join(list(nvidia.__path__)[0],"cu13"))' 2>/dev/null || true)"
+if [ -d "$TORCH_NVIDIA/include" ]; then
+    for f in "$TORCH_NVIDIA"/include/*; do
+        t="$EXP2_CUDA_HOME/include/$(basename "$f")"
+        [ -e "$t" ] || ln -s "$f" "$t" 2>/dev/null || true
+    done
+    for f in "$TORCH_NVIDIA"/lib/lib{cublas,cublasLt,cusparse,cusolver,cusolverMg,cufft,cufftw,curand}.so*; do
+        [ -e "$f" ] || continue
+        t="$EXP2_CUDA_HOME/lib64/$(basename "$f")"
+        [ -e "$t" ] || ln -s "$f" "$t" 2>/dev/null || true
+    done
+fi
+"$EXP2_UV" pip install cmake ninja scikit-build-core pybind11 scipy pytest
+CONSTRAINT="$(mktemp)"
+trap 'rm -f "$CONSTRAINT"' EXIT
+"$PY" -c 'import torch; print(f"torch=={torch.__version__}")' > "$CONSTRAINT"
+export CMAKE_PREFIX_PATH="$("$PY" -c 'import torch,os; print(os.path.join(os.path.dirname(torch.__file__),"share","cmake"))')${CMAKE_PREFIX_PATH:+:$CMAKE_PREFIX_PATH}"
+
+# The old branch's editable native extensions cannot be assumed ABI-compatible
+# with current main. Reinstall all four packages in dependency order.
+cd "$REPO_ROOT"
+"$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis_state -e ./dynamis_state
+"$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis_integrator -e ./dynamis_integrator
+"$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis_model -e './dynamis_model[mace-cueq-cu13]'
+"$EXP2_UV" pip install --no-build-isolation --constraint "$CONSTRAINT" --reinstall-package dynamis -e ./dynamis
+
+# Download once on the login node; compute jobs use this local checkpoint.
+"$PY" - "$MACE_OFF24_URL" "$MACE_OFF24_FILE" <<'PY'
+import hashlib, pathlib, sys, urllib.request
+url, dest = sys.argv[1:]
+path = pathlib.Path(dest)
+path.parent.mkdir(parents=True, exist_ok=True)
+if not path.is_file():
+    tmp = path.with_suffix(path.suffix + '.partial')
+    urllib.request.urlretrieve(url, tmp)
+    tmp.replace(path)
+print(f'OFF24 {path} sha256={hashlib.sha256(path.read_bytes()).hexdigest()}')
+PY
+
+"$PY" - <<'PY'
+from mace.calculators import mace_mp
+model = mace_mp(model='medium-mpa-0', device='cpu', return_raw_model=True)
+print(f'MPA medium cached/loaded: cutoff={float(model.r_max)}')
+PY
+
+"$PY" - <<'PY'
+import torch, mace, cuequivariance_torch
+from dynamis_model.nnp.mace import MACEModel, load_raw_mace_model
+from dynamis_model.comm.exchanger import GPUDirectExchanger
+import dynamis_state.dynamis_state_impl as impl
+assert hasattr(impl, 'radius_graph_pbc_select')
+assert hasattr(impl, 'extract_halo_info')
+print(f'torch={torch.__version__} cuda={torch.version.cuda} MACE/CuEq/Dynamis imports OK')
+PY
+echo "Built MACE environment: $VENV"
+echo "GPU CuEq kernel and parity checks still require a Beta allocation."

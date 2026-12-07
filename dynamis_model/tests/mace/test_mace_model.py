@@ -24,6 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import torch
 import torch.distributed as dist
+from precision_settings import configure_precision
 
 from dynamis_model.nnp.mace import (
     COMPUTE_DTYPE,
@@ -119,6 +120,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model-family", choices=["mp", "off", "omol", "polar"], default="mp"
     )
     distributed_parser.add_argument("--model", default="medium-mpa-0")
+    distributed_parser.add_argument("--precision-policy", choices=["default", "no_tf32"], default="default")
     distributed_parser.add_argument(
         "--head-name", default="", help="Optional explicit MACE head name."
     )
@@ -1082,6 +1084,8 @@ def run_distributed(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.precision_policy == "no_tf32":
+        print(f"precision: {configure_precision(args.precision_policy)}")
     try:
         if args.command == "run-distributed":
             run_distributed(args)

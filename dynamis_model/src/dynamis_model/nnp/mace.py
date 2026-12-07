@@ -33,6 +33,11 @@ from dynamis_state import (
 )
 
 COMPUTE_DTYPE = torch.float32
+OFF24_MEDIUM_URL = (
+    "https://raw.githubusercontent.com/ACEsuit/mace-off/main/"
+    "mace_off24/MACE-OFF24_medium.model"
+)
+DEFAULT_MACE_MODELS = {"mp": "medium-mpa-0", "off": OFF24_MEDIUM_URL}
 
 try:
     from mace.calculators import mace_mp, mace_off, mace_omol, mace_polar
@@ -64,7 +69,7 @@ def _require_mace() -> None:
 
 def load_raw_mace_model(
     model_family: str = "mp",
-    model: str = "medium-mpa-0",
+    model: Optional[str] = None,
     device: str = "cuda",
     enable_cueq: bool = False,
 ):
@@ -73,6 +78,10 @@ def load_raw_mace_model(
     loaders = {"mp": mace_mp, "off": mace_off, "omol": mace_omol, "polar": mace_polar}
     if model_family not in loaders:
         raise ValueError(f"Unsupported MACE model family: {model_family}")
+    if model is None:
+        model = DEFAULT_MACE_MODELS.get(model_family)
+        if model is None:
+            raise ValueError(f"Pass an explicit model for MACE family {model_family!r}.")
     loaded_model = loaders[model_family](
         model=model,
         device=device,
@@ -84,7 +93,12 @@ def load_raw_mace_model(
             raise ImportError(
                 "CuEquivariance conversion was requested but is unavailable."
             ) from _CUEQ_IMPORT_ERROR
-        loaded_model = run_e3nn_to_cueq(loaded_model, device=device).to(device)
+        # MACE 0.3.16 enables CuEq convolution fusion only for the literal
+        # "cuda". TorchDistEnv has already selected this rank's CUDA device.
+        cueq_device = "cuda" if torch.device(device).type == "cuda" else device
+        loaded_model = run_e3nn_to_cueq(
+            loaded_model, device=cueq_device
+        ).to(device=device, dtype=COMPUTE_DTYPE)
     return loaded_model
 
 

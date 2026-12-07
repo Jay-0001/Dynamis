@@ -144,7 +144,7 @@ bash experiments/exp_datasets/scripts/download_zenodo.sh --list      # all 8 Zen
 |--------------|---------------|------------------------------|----------------------------|-------|
 | **ORB** | `ORBModel` | `orb_v3_direct_20_omat` ($k=20$), `orb_v3_direct_inf_omat` ($k=\infty$) | (a) Baseline unchunked `float32-high`; (b) Edge-chunked (`edge_chunk_size=524288`) + Blackwell fused `bf16` (PRs #156 & #158) | `omat` covers CH₄:O₂, Li₃PO₄, 2W49, and ApoA1 |
 | **UMA** | `UMAModel` | `uma-s-1p1` / `uma-s-1` (`dataset="omat"` for Li₃PO₄, `dataset="omol"` for CH₄:O₂, 2W49 & ApoA1) | Baseline vs. Blackwell `sm_100` fused edge-block kernels (PR #165) | Check 1-GPU ceiling first; expect smaller $N_{\max}^{(1)}$ than Orb-Direct |
-| **MACE** | `MACEModel` | `mace_mp` (`medium-mpa-0`) for Li₃PO₄ / CH₄:O₂; `mace_off` / `mace_omol` for 2W49 & ApoA1 | `float32` + `enable_cueq=True` (CuEquivariance) where installed | Conservative autograd forces increase per-atom activation HBM; start 1M strong scaling from $W_{\min}$ found in ceiling probe |
+| **MACE** | `MACEModel` | OFF24 Medium for CH₄:O₂; OFF24 first for 2W49 with Medium MPA fallback; MPA remains the general loader default and Li₃PO₄ model | `float32`, CuEq required, TF32 disabled | Conservative autograd forces increase per-atom activation HBM; start 1M strong scaling from $W_{\min}$ found in ceiling probe |
 
 ---
 
@@ -169,7 +169,9 @@ bash experiments/exp_datasets/scripts/download_zenodo.sh --list      # all 8 Zen
   - [ ] `ch4_o2` (`omol`): strong (`64K`/`32K`, `256K`, `1.02M`), weak ladder at max feasible $N_0$, and 32-GPU hero.
   - [ ] `apoa1` (`omol`): `apoa1_vacuum_openmm.xyz` (92K) strong scaling ($W_{\min} \to 32$).
   - [ ] `2w49` (`omol`): `2w49_solvated_openmm.xyz` (1.15M) and `2w49_vacuum_openmm.xyz` (138K) strong scaling ($W_{\min} \to 32$).
-- [ ] **MACE (`mace_mp` `medium-mpa-0` / `mace_off` / `mace_omol`, CuEq enabled):**
+- [ ] **MACE (OFF24 Medium primary / Medium MPA fallback, CuEq required):**
+  - [ ] Gate each production checkpoint on strict single-vs-two-GPU energy/force parity under matched no-TF32 CuEq settings. Pause timing and repair any failure.
+  - [ ] Check each 2W49 XYZ against OFF24 species; if unsupported, verify Medium MPA on that file; hold it if neither runs. Exclude the strained XYZ.
   - [ ] Implement `drivers/run_mace_scaling.py` using `bench_common.py` + run parity & 1-GPU HBM ceiling probe.
   - [ ] `li3po4`: ceiling-matched weak ladder + `strong1m` ($W_{\min} \to 32$) + latency-bound strong (`61K` or `32K`, $1 \to 32$).
   - [ ] `ch4_o2`: strong + ceiling-matched weak scaling ($W_{\min} \to 32$) + 32-GPU hero.

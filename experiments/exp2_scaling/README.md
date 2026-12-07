@@ -94,7 +94,13 @@ To record and analyze a completed campaign in `Dynamis-experiments-log`:
    `experiments/exp_datasets/zenodo/<dataset>`), then ingest the resulting
    `<study>/<run_id>/` directories into `Dynamis-experiments-log`.
 
-## 6. ORB Scaling Quick Start (CH₄:O₂ & Li₃PO₄)
+## 6. MACE CuEq E2E
+
+See [MACE_E2E.md](MACE_E2E.md) for the Beta build, strict parity gate, one-cell
+Slurm commands, and output checks. The MACE campaign uses OFF24 Medium for
+CH₄:O₂, preserves Medium MPA support for the 2W49 fallback, and disables TF32.
+
+## 7. ORB Scaling Quick Start (CH₄:O₂ & Li₃PO₄)
 
 From `experiments/exp2_scaling/`:
 

@@ -21,6 +21,13 @@ mace-cueq = [
     "cuequivariance-ops-cu12==0.9.1",
     "cuequivariance-ops-torch-cu12==0.9.1"
 ]
+mace-cueq-cu13 = [
+    "mace-torch==0.3.16",
+    "cuequivariance==0.11.1",
+    "cuequivariance-torch==0.11.1",
+    "cuequivariance-ops-cu13==0.11.1",
+    "cuequivariance-ops-torch-cu13==0.11.1"
+]
 uma = [
     "fairchem-core"
 ]

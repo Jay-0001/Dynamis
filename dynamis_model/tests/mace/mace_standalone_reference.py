@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import numpy as np
 import torch
+from precision_settings import configure_precision
 
 from dynamis_model.nnp.mace import (
     COMPUTE_DTYPE,
@@ -103,6 +104,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--model-family", choices=["mp", "off", "omol", "polar"], default="mp"
     )
     parser.add_argument("--model", default="medium-mpa-0")
+    parser.add_argument("--precision-policy", choices=["default", "no_tf32"], default="default")
     parser.add_argument(
         "--head-name",
         default="",
@@ -609,6 +611,8 @@ def print_summary(artifact: Dict[str, Any]) -> None:
 
 def main() -> None:
     args = build_parser().parse_args()
+    if args.precision_policy == "no_tf32":
+        print(f"precision: {configure_precision(args.precision_policy)}")
     raw = load_raw_structure(args)
     artifact = generate_reference_artifact(
         raw, args, args.output, benchmark=args.benchmark
