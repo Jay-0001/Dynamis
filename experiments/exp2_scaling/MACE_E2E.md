@@ -10,10 +10,8 @@ The old MACE venv contains native Dynamis extensions from an earlier adapter.
 The current exchanger and state packages have changed, so build a separate
 Python 3.12 / Torch CUDA 13 environment for this checkout. Download the two
 checkpoint files on the login node; this step does not compile anything.
-Submit the environment build through the MACE build wrapper so all package
-installation and native compilation run on an allocated `beta_test` compute
-node with one B200 GPU. The production scaling wrapper deliberately reserves
-all four GPUs on `beta`; its allocation rule does not apply to this build.
+Submit the environment build through the shared Slurm wrapper so all package
+installation and native compilation run on an allocated Beta compute node.
 The build script refuses to run without `SLURM_JOB_ID`. GPU kernels still need
 an allocated Beta node to validate.
 
@@ -22,17 +20,22 @@ cd ~/Dynamis
 git switch Primary-E2E-MACE
 bash experiments/exp2_scaling/scripts/cache_mace_checkpoints.sh
 cd experiments/exp2_scaling
-scripts/submit_mace_build.sh
+scripts/sbatch_submit.sh --job-name=mace-env-build --time=02:00:00 \
+    scripts/build_mace_env.sbatch
 ```
 
-The `beta_test` build has a one-hour limit. If it times out, inspect the log
-and use a four-GPU `beta` build job rather than extending a test job. Never
-run two builds against the same `.venv-mace-exp2` concurrently. Wait for the
-build job to pass before queuing parity probes. Set
+Wait for the build job to pass before queuing parity probes. Set
 `EXP2_CUDA_HOME`, `EXP2_ACCOUNT`, or `EXP2_MACE_VENV` before submission if your
 Beta paths differ from `cluster.env`. Keep the resulting environment for all
 cells in this campaign; rebuild after changes to the C++ extensions or their
 Python interfaces.
+
+If the build log says `uv not found`, check `command -v uv` and
+`ls -l "$HOME/.local/bin/uv"` on the login node. The common `cluster.env`
+uses a PATH-visible `uv` first, then `$HOME/.local/bin/uv`. If it is installed
+elsewhere, set `EXP2_UV=/absolute/path/to/uv` in `cluster.local.env` before
+resubmitting. If neither check finds `uv`, install it in your home directory
+before submitting another build job.
 
 ## Datasets and checkpoint
 

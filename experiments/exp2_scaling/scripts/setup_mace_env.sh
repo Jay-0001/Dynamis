@@ -9,7 +9,13 @@ test -n "${SLURM_JOB_ID:-}" || {
 test -s "$MACE_OFF24_FILE" || { echo "OFF24 checkpoint missing: $MACE_OFF24_FILE" >&2; exit 1; }
 test -s "$MACE_MPA_FILE" || { echo "MPA checkpoint missing: $MACE_MPA_FILE" >&2; exit 1; }
 exp2_export_cuda
-command -v "$EXP2_UV" >/dev/null || { echo "uv is required" >&2; exit 1; }
+if ! command -v "$EXP2_UV" >/dev/null 2>&1; then
+    echo "uv not found: EXP2_UV=$EXP2_UV" >&2
+    echo "HOME=$HOME PATH=$PATH" >&2
+    echo "Install uv in a location visible on compute nodes, or set EXP2_UV to its absolute path in cluster.local.env." >&2
+    exit 1
+fi
+echo "Using uv: $(command -v "$EXP2_UV")"
 test -x "$EXP2_CUDA_HOME/bin/nvcc" || { echo "CUDA toolkit missing: $EXP2_CUDA_HOME" >&2; exit 1; }
 
 if [ ! -x "$PY" ]; then
