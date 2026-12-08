@@ -21,7 +21,7 @@ LOGS="${EXP2_RESULTS_DIR:-$EXP_DIR/results}/logs"
 result_status() {
     local path="$1"
     [ -s "$path" ] || return 1
-    "$PY" -c 'import json,sys; print(json.load(open(sys.argv[1]))["status"])' "$path"
+    awk -F '"' '/"status"[[:space:]]*:/ {print $4; exit}' "$path"
 }
 
 submit_if_needed() {
@@ -33,6 +33,15 @@ submit_if_needed() {
     prior="$RESULTS/strong/$run_id/result.json"
     if prior_status="$(result_status "$prior")"; then
         echo "SKIP $name: previous job $previous_job result status=$prior_status ($prior)"
+        local traces
+        if [ -d "$(dirname "$prior")/timings" ]; then
+            traces="$(find "$(dirname "$prior")/timings" -maxdepth 1 -name 'timing_rank*.jsonl.gz' -type f | wc -l)"
+        else
+            traces=0
+        fi
+        if [ "$prior_status" = ok ] && [ "$traces" -ne "$gpu" ]; then
+            echo "COLLECT $name: result is valid, but only $traces/$gpu timing traces are present locally"
+        fi
         return
     fi
     if [ -f "$LOGS/${name}_${previous_job}.out" ] || [ -f "$LOGS/${name}_${previous_job}.err" ]; then
@@ -60,14 +69,14 @@ elif [ -n "$(squeue -h -u "${USER:-$(id -un)}" -n mace-r3-strong64k-32g 2>/dev/n
 else
     if [ "$MODE" = --submit ]; then exp2_check_venv; test -s "$CH4" || { echo "Missing XYZ: $CH4" >&2; exit 1; }; fi
     export EXP2_MACE_FAMILY=off
-    "$SCRIPT_DIR/sbatch_submit.sh" --nodes=8 --time=02:00:00 --job-name="mace-r3-strong64k-32g" \
+    EXP2_MACE_LAUNCH_TIMEOUT_S=1200 "$SCRIPT_DIR/sbatch_submit.sh" --nodes=8 --time=00:30:00 --job-name="mace-r3-strong64k-32g" \
         "$SCRIPT_DIR/run_mace_multi_node.sbatch" "$CH4" strong "strong64k_${RUN_SUFFIX}" 10 50
 fi
 
 # Existing 1.02M/32g weak32k result uses the identical XYZ and simulation
 # settings; no duplicate strong-tag job is required for the performance curve.
 echo "CH4 1.02M/32g: use the successful weak32k-tag result after metadata comparison."
-echo "CH4 hero4m: job 246670 must finish before deciding whether to retry."
+echo "CH4 hero4m: no repeat planned; 2.05M/32g is already demonstrated for MACE."
 
 if [ "$MODE" = --submit ]; then exp2_check_venv; fi
 W49="${EXP2_2W49_DATA_DIR:-$EXP2_DATASETS_ROOT/2w49}"

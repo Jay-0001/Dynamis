@@ -13,14 +13,26 @@ simulation. Use this result as the 32-GPU point in the 1.02M strong curve,
 retaining its original tag in the provenance table.
 
 The 64K/32 GPU first-pass result was an outlier, and its recovery job produced
-no replacement measurement. A third attempt is a diagnostic choice, not a
-routine gap fill. Inspect rank traces and the 246667 log before opting in.
+no replacement measurement after 90 minutes. A third attempt is a diagnostic
+choice, not a routine gap fill. Inspect rank traces and the 246667 log before
+opting in. The optional r3 job has a 20-minute external launch timeout and a
+30-minute Slurm limit, so a stalled feasibility step does not consume hours.
+
+The 4.10M CH4/O2 hero is not required for the MACE-specific final comparison;
+2.05M/32 GPU has already completed. Record job 246670's final state but do not
+requeue it merely to match ORB's larger hero targets.
 
 The 2W49 vacuum and solvated 32-GPU jobs (246677, 246680) and ApoA1 32-GPU
-job (246698) were submitted earlier. Their local Beta result directories may
-exist even when not yet committed. The orchestrator checks those JSONs and
-skips recorded results, including OOMs. If it finds logs without a JSON, it
+job (246698) all have `status=ok` result JSONs in commit `e5831da`. Their
+compressed per-rank timing traces were not included in that commit. The
+orchestrator checks those JSONs and
+skips recorded results, including OOMs. It reports when a valid result lacks
+the expected number of compressed rank traces. If it finds logs without a JSON, it
 holds the cell for manual `sacct` review instead of resubmitting.
+
+The three 32-GPU JSONs are committed without their per-rank timing traces.
+Collect the existing `timings/timing_rank*.jsonl.gz` files from Beta into the
+same result subdirectories before analysis; no GPU rerun is needed for that.
 
 From `~/Dynamis/experiments/exp2_scaling` on Beta:
 

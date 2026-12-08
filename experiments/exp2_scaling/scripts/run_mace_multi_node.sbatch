@@ -26,7 +26,12 @@ echo "MACE E2E: xyz=$XYZ family=${EXP2_MACE_FAMILY:-off} model=$MODEL nodes=$NNO
 echo "MACE stage=launch time=$(date -Is) job=${SLURM_JOB_ID:-none}"
 trap 'rc=$?; echo "MACE stage=exit time=$(date -Is) status=$rc job=${SLURM_JOB_ID:-none}"' EXIT
 unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK
-srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
+TIMEOUT_CMD=()
+if [ "${EXP2_MACE_LAUNCH_TIMEOUT_S:-0}" -gt 0 ]; then
+    TIMEOUT_CMD=(timeout --signal=TERM --kill-after=60 "${EXP2_MACE_LAUNCH_TIMEOUT_S}s")
+    echo "MACE external launch timeout: ${EXP2_MACE_LAUNCH_TIMEOUT_S}s"
+fi
+"${TIMEOUT_CMD[@]}" srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
     "$TORCHRUN" --nnodes="$NNODES" --nproc-per-node="$GPN" \
     --rdzv-backend=c10d --rdzv-endpoint="${MASTER_ADDR}:${EXP2_MASTER_PORT:-29530}" \
     --rdzv-id="${SLURM_JOB_ID}" \
