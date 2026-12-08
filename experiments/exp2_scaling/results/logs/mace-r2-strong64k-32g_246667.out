@@ -1,0 +1,262 @@
+MACE E2E: xyz=/mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/ch4_o2/ch4_63999_splited.xyz family=off model=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model nodes=8 W=32
+MACE stage=launch time=2026-12-08T03:53:36+00:00 job=246667
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+[rank 1] stage=model_load_start
+[rank 6] stage=model_load_start
+[rank 3] stage=model_load_start
+[rank 2] stage=model_load_start
+[rank 5] stage=model_load_start
+[rank 18] stage=model_load_start
+[rank 0] stage=model_load_start
+[rank 7] stage=model_load_start
+[rank 17] stage=model_load_start
+[rank 4] stage=model_load_start
+[rank 19] stage=model_load_start
+[rank 16] stage=model_load_start
+[rank 20] stage=model_load_start
+[rank 23] stage=model_load_start
+[rank 21] stage=model_load_start
+[rank 22] stage=model_load_start
+[rank 29] stage=model_load_start
+[rank 30] stage=model_load_start
+[rank 28] stage=model_load_start
+[rank 31] stage=model_load_start
+[rank 14] stage=model_load_start
+[rank 13] stage=model_load_start
+[rank 15] stage=model_load_start
+[rank 12] stage=model_load_start
+[rank 11] stage=model_load_start[rank 9] stage=model_load_start
+
+[rank 10] stage=model_load_start
+[rank 8] stage=model_load_start
+[rank 26] stage=model_load_start
+[rank 24] stage=model_load_start
+[rank 25] stage=model_load_start[rank 27] stage=model_load_start
+
+[rank 2] stage=model_load_done
+[rank 2] stage=xyz_load_start
+[rank 2] stage=xyz_load_done
+[rank 2] stage=setup_start
+[rank 0] stage=model_load_done
+[rank 0] stage=xyz_load_start
+[rank 0] stage=xyz_load_done
+[rank 0] run_id=mace_off24_medium_gpudirect_strong_63999atoms_32gpu_strong64k_r2 model=mace_off24_medium checkpoint=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model precision=float32-no-tf32 cueq=True exchanger=gpudirect W=32 nodes=8 atoms=63999 (2000/GPU) scalable_halo=True
+[rank 0] cell=[[120.0, 0.0, 0.0], [0.0, 120.0, 0.0], [0.0, 0.0, 120.0]] pbc=[True, True, True]
+[rank 0] stage=setup_start
+[rank 1] stage=model_load_done
+[rank 1] stage=xyz_load_start
+[rank 3] stage=model_load_done
+[rank 3] stage=xyz_load_start
+[rank 1] stage=xyz_load_done
+[rank 1] stage=setup_start
+NCCL version 2.29.7+cuda13.2
+[rank 3] stage=xyz_load_done
+[rank 3] stage=setup_start
+[rank 15] stage=model_load_done
+[rank 15] stage=xyz_load_start
+[rank 15] stage=xyz_load_done
+[rank 15] stage=setup_start
+[rank 14] stage=model_load_done
+[rank 14] stage=xyz_load_start
+[rank 14] stage=xyz_load_done
+[rank 14] stage=setup_start
+[rank 4] stage=model_load_done
+[rank 4] stage=xyz_load_start
+[rank 25] stage=model_load_done
+[rank 25] stage=xyz_load_start
+[rank 4] stage=xyz_load_done
+[rank 28] stage=model_load_done
+[rank 28] stage=xyz_load_start
+[rank 31] stage=model_load_done
+[rank 31] stage=xyz_load_start
+[rank 25] stage=xyz_load_done
+[rank 4] stage=setup_start
+[rank 24] stage=model_load_done
+[rank 24] stage=xyz_load_start
+[rank 26] stage=model_load_done
+[rank 26] stage=xyz_load_start
+[rank 25] stage=setup_start
+[rank 30] stage=model_load_done
+[rank 30] stage=xyz_load_start
+[rank 31] stage=xyz_load_done
+[rank 28] stage=xyz_load_done
+[rank 24] stage=xyz_load_done
+[rank 26] stage=xyz_load_done
+[rank 5] stage=model_load_done
+[rank 5] stage=xyz_load_start
+[rank 31] stage=setup_start
+[rank 30] stage=xyz_load_done
+[rank 24] stage=setup_start
+[rank 26] stage=setup_start
+[rank 30] stage=setup_start
+[rank 5] stage=xyz_load_done
+[rank 5] stage=setup_start
+[rank 9] stage=model_load_done
+[rank 9] stage=xyz_load_start
+[rank 9] stage=xyz_load_done
+[rank 9] stage=setup_start
+[rank 11] stage=model_load_done
+[rank 11] stage=xyz_load_start
+[rank 27] stage=model_load_done
+[rank 27] stage=xyz_load_start
+[rank 11] stage=xyz_load_done
+[rank 27] stage=xyz_load_done
+[rank 27] stage=setup_start
+[rank 11] stage=setup_start
+[rank 6] stage=model_load_done
+[rank 6] stage=xyz_load_start
+[rank 6] stage=xyz_load_done
+[rank 6] stage=setup_start
+[rank 7] stage=model_load_done
+[rank 7] stage=xyz_load_start
+[rank 13] stage=model_load_done
+[rank 13] stage=xyz_load_start
+[rank 7] stage=xyz_load_done
+[rank 13] stage=xyz_load_done
+[rank 7] stage=setup_start
+[rank 13] stage=setup_start
+[rank 12] stage=model_load_done
+[rank 12] stage=xyz_load_start
+[rank 10] stage=model_load_done
+[rank 10] stage=xyz_load_start
+[rank 12] stage=xyz_load_done
+[rank 12] stage=setup_start
+[rank 10] stage=xyz_load_done
+[rank 8] stage=model_load_done
+[rank 8] stage=xyz_load_start
+[rank 10] stage=setup_start
+[rank 8] stage=xyz_load_done
+[rank 8] stage=setup_start
+[rank 29] stage=model_load_done
+[rank 29] stage=xyz_load_start
+[rank 29] stage=xyz_load_done
+[rank 29] stage=setup_start
+[rank 28] stage=setup_start
+[rank 19] stage=model_load_done
+[rank 19] stage=xyz_load_start
+[rank 19] stage=xyz_load_done
+[rank 19] stage=setup_start
+[rank 17] stage=model_load_done
+[rank 17] stage=xyz_load_start
+[rank 21] stage=model_load_done
+[rank 21] stage=xyz_load_start
+[rank 17] stage=xyz_load_done
+[rank 21] stage=xyz_load_done
+[rank 17] stage=setup_start
+[rank 21] stage=setup_start
+[rank 23] stage=model_load_done
+[rank 23] stage=xyz_load_start
+[rank 16] stage=model_load_done
+[rank 16] stage=xyz_load_start
+[rank 23] stage=xyz_load_done
+[rank 23] stage=setup_start
+[rank 16] stage=xyz_load_done
+[rank 16] stage=setup_start
+[rank 18] stage=model_load_done
+[rank 18] stage=xyz_load_start
+[rank 18] stage=xyz_load_done
+[rank 18] stage=setup_start
+[rank 22] stage=model_load_done
+[rank 22] stage=xyz_load_start
+[rank 22] stage=xyz_load_done
+[rank 22] stage=setup_start
+[rank 20] stage=model_load_done
+[rank 20] stage=xyz_load_start
+[rank 20] stage=xyz_load_done
+[rank 20] stage=setup_start
+[rank 14] stage=setup_done
+[rank 14] stage=feasibility_step_start
+[rank 19] stage=setup_done[rank 18] stage=setup_done
+
+[rank 19] stage=feasibility_step_start
+[rank 18] stage=feasibility_step_start
+[rank 15] stage=setup_done
+[rank 24] stage=setup_done[rank 25] stage=setup_done
+
+[rank 25] stage=feasibility_step_start[rank 24] stage=feasibility_step_start
+
+[rank 28] stage=setup_done[rank 29] stage=setup_done
+
+[rank 29] stage=feasibility_step_start[rank 28] stage=feasibility_step_start
+
+[rank 20] stage=setup_done
+[rank 20] stage=feasibility_step_start
+[rank 21] stage=setup_done
+[rank 4] stage=setup_done[rank 5] stage=setup_done
+
+[rank 4] stage=feasibility_step_start[rank 5] stage=feasibility_step_start
+
+[rank 15] stage=feasibility_step_start
+[rank 26] stage=setup_done
+[rank 21] stage=feasibility_step_start
+[rank 8] stage=setup_done[rank 9] stage=setup_done
+
+[rank 8] stage=feasibility_step_start[rank 9] stage=feasibility_step_start
+
+[rank 17] stage=setup_done
+[rank 27] stage=setup_done
+[rank 26] stage=feasibility_step_start
+[rank 22] stage=setup_done[rank 23] stage=setup_done
+
+[rank 10] stage=setup_done
+[rank 2] stage=setup_done[rank 3] stage=setup_done
+
+[rank 2] stage=feasibility_step_start[rank 3] stage=feasibility_step_start
+
+[rank 17] stage=feasibility_step_start
+[rank 27] stage=feasibility_step_start
+[rank 31] stage=setup_done
+[rank 23] stage=feasibility_step_start[rank 22] stage=feasibility_step_start
+
+[rank 10] stage=feasibility_step_start
+[rank 7] stage=setup_done
+[rank 13] stage=setup_done[rank 12] stage=setup_done
+
+[rank 1] stage=setup_done
+[rank 11] stage=setup_done
+[rank 7] stage=feasibility_step_start
+[rank 13] stage=feasibility_step_start[rank 12] stage=feasibility_step_start
+
+[rank 1] stage=feasibility_step_start
+[rank 31] stage=feasibility_step_start
+[rank 11] stage=feasibility_step_start
+[rank 30] stage=setup_done
+[rank 30] stage=feasibility_step_start
+[rank 6] stage=setup_done
+[rank 6] stage=feasibility_step_start
+[rank 16] stage=setup_done
+[rank 16] stage=feasibility_step_start
+[rank 0] stage=setup_done
+[rank 0] stage=feasibility_step_start
+MACE stage=exit time=2026-12-08T05:23:35+00:00 status=0 job=246667
