@@ -259,3 +259,4 @@ NCCL version 2.29.7+cuda13.2
 [rank 16] stage=setup_done
 [rank 0] stage=feasibility_step_start
 [rank 16] stage=feasibility_step_start
+MACE stage=exit time=2026-12-08T08:24:07+00:00 status=0 job=246668
