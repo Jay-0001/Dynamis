@@ -23,6 +23,8 @@ MASTER_ADDR="$(scontrol show hostnames "$SLURM_JOB_NODELIST" | head -n1)"
 MODEL="$(mace_model_spec)"
 mkdir -p "$RESULTS_DIR"
 echo "MACE E2E: xyz=$XYZ family=${EXP2_MACE_FAMILY:-off} model=$MODEL nodes=$NNODES W=$((NNODES*GPN))"
+echo "MACE stage=launch time=$(date -Is) job=${SLURM_JOB_ID:-none}"
+trap 'rc=$?; echo "MACE stage=exit time=$(date -Is) status=$rc job=${SLURM_JOB_ID:-none}"' EXIT
 unset SLURM_CPUS_PER_TASK SLURM_TRES_PER_TASK
 srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TASK:-32}" --cpu-bind=none \
     "$TORCHRUN" --nnodes="$NNODES" --nproc-per-node="$GPN" \
@@ -32,4 +34,6 @@ srun --ntasks="$NNODES" --ntasks-per-node=1 --cpus-per-task="${EXP2_CPUS_PER_TAS
     --model-family "${EXP2_MACE_FAMILY:-off}" --model "$MODEL" \
     --exchanger gpudirect --study "$STUDY" --tag "$TAG" \
     --warmup-steps "$WU" --timed-steps "$TD" \
+    --build-timeout-s "${EXP2_MACE_BUILD_TIMEOUT_S:-480}" \
+    --step-timeout-s "${EXP2_MACE_STEP_TIMEOUT_S:-120}" \
     --output-dir "$RESULTS_DIR"

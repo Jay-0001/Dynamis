@@ -24,32 +24,32 @@ for n in 8001 16002 32004 63999 127998 255996 512001 1024002 2048004 4095999; do
     }
 done
 submit_cell() {
-    local n="$1" w="$2" tag="$3" wall="$4"
+    local n="$1" w="$2" study="$3" tag="$4" wall="$5" timed="${6:-50}"
     local xyz="$DATA/ch4_${n}_splited.xyz"
     local name="mace-${tag}-${w}g"
     if (( w <= 4 )); then
         "$SCRIPT_DIR/sbatch_submit.sh" --time="$wall" --job-name="$name" \
-            "$SCRIPT_DIR/run_mace_single_node.sbatch" "$xyz" "$w" strong "$tag" 10 50
+            "$SCRIPT_DIR/run_mace_single_node.sbatch" "$xyz" "$w" "$study" "$tag" 10 "$timed"
     else
         "$SCRIPT_DIR/sbatch_submit.sh" --nodes="$((w / 4))" --time="$wall" --job-name="$name" \
-            "$SCRIPT_DIR/run_mace_multi_node.sbatch" "$xyz" strong "$tag" 10 50
+            "$SCRIPT_DIR/run_mace_multi_node.sbatch" "$xyz" "$study" "$tag" 10 "$timed"
     fi
 }
 # Each call above creates a separate job. Use regular beta/priority QoS.
-for w in 1 2 4 8 16 32; do submit_cell 8001 "$w" strong8k 00:30:00; done
-for w in 1 2 4 8 16 32; do submit_cell 63999 "$w" strong64k 00:45:00; done
-for w in 2 4 8 16 32; do submit_cell 255996 "$w" strong256k 01:30:00; done
-for w in 8 16 32; do submit_cell 1024002 "$w" strong1m 02:00:00; done
+for w in 1 2 4 8 16 32; do submit_cell 8001 "$w" strong strong8k 00:30:00; done
+for w in 1 2 4 8 16 32; do submit_cell 63999 "$w" strong strong64k 00:45:00; done
+for w in 2 4 8 16 32; do submit_cell 255996 "$w" strong strong256k 01:30:00; done
+for w in 8 16 32; do submit_cell 1024002 "$w" strong strong1m 02:00:00; done
 weak16=(16002 32004 63999 127998 255996 512001)
 weak32=(32004 63999 127998 255996 512001 1024002)
 weak64=(63999 127998 255996 512001 1024002 2048004)
 weak128=(127998 255996 512001 1024002 2048004 4095999)
 world=(1 2 4 8 16 32)
 for i in "${!world[@]}"; do
-    submit_cell "${weak16[$i]}" "${world[$i]}" weak16k 00:45:00
-    submit_cell "${weak32[$i]}" "${world[$i]}" weak32k 01:30:00
-    submit_cell "${weak64[$i]}" "${world[$i]}" weak64k 01:30:00
-    submit_cell "${weak128[$i]}" "${world[$i]}" weak128k 02:00:00
+    submit_cell "${weak16[$i]}" "${world[$i]}" weak weak16k 00:45:00
+    submit_cell "${weak32[$i]}" "${world[$i]}" weak weak32k 01:30:00
+    submit_cell "${weak64[$i]}" "${world[$i]}" weak weak64k 01:30:00
+    submit_cell "${weak128[$i]}" "${world[$i]}" weak weak128k 02:00:00
 done
-submit_cell 2048004 32 hero2m 02:00:00
-submit_cell 4095999 32 hero4m 02:00:00
+submit_cell 2048004 32 hero hero2m 02:00:00
+submit_cell 4095999 32 hero hero4m 02:00:00 20

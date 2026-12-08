@@ -21,9 +21,13 @@ test -f "$XYZ" || { echo "Missing XYZ: $XYZ" >&2; exit 1; }
 MODEL="$(mace_model_spec)"
 mkdir -p "$RESULTS_DIR"
 echo "MACE E2E: xyz=$XYZ family=${EXP2_MACE_FAMILY:-off} model=$MODEL W=$W study=$STUDY tag=$TAG"
+echo "MACE stage=launch time=$(date -Is) job=${SLURM_JOB_ID:-none}"
+trap 'rc=$?; echo "MACE stage=exit time=$(date -Is) status=$rc job=${SLURM_JOB_ID:-none}"' EXIT
 "$TORCHRUN" --standalone --nproc_per_node="$W" \
     "$EXP_DIR/drivers/run_mace_scaling.py" --input "$XYZ" \
     --model-family "${EXP2_MACE_FAMILY:-off}" --model "$MODEL" \
     --exchanger gpudirect --study "$STUDY" --tag "$TAG" \
     --warmup-steps "$WU" --timed-steps "$TD" \
+    --build-timeout-s "${EXP2_MACE_BUILD_TIMEOUT_S:-480}" \
+    --step-timeout-s "${EXP2_MACE_STEP_TIMEOUT_S:-120}" \
     --output-dir "$RESULTS_DIR"

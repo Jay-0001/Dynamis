@@ -124,10 +124,13 @@ def main() -> None:
     rank = torch_dist_env.global_rank
     world_size = torch_dist_env.world_size
 
+    print(f"[rank {rank}] stage=model_load_start", flush=True)
     model = _build_mace_model(args, device, exchanger_cls)
+    print(f"[rank {rank}] stage=model_load_done", flush=True)
     cutoff = model.cutoff
     model_id = "mace_off24_medium" if args.model_family == "off" else "mace_mpa_medium"
     checkpoint_spec = args.model or ("OFF24 Medium" if args.model_family == "off" else "medium-mpa-0")
+    print(f"[rank {rank}] stage=xyz_load_start", flush=True)
     spec = load_system(
         args.input,
         pbc_mode=args.pbc,
@@ -136,6 +139,7 @@ def main() -> None:
         nonperiodic_pad=args.nonperiodic_pad,
         resample_velocities=args.resample_velocities,
     )
+    print(f"[rank {rank}] stage=xyz_load_done", flush=True)
     box = spec.box_angstrom
     num_atoms = spec.num_atoms
 
@@ -192,11 +196,15 @@ def main() -> None:
             inject_cell(sim, spec.cell, spec.pbc)
             if args.scalable_halo:
                 wrap_scalable_halo(sim, rank, world_size)
+            print(f"[rank {rank}] stage=setup_start", flush=True)
             sim.setup(spec.info)
+            print(f"[rank {rank}] stage=setup_done", flush=True)
             sim_holder["sim"] = sim
             # Keep TimingRegistry off during warmup so timing_rank*.jsonl reflects timed window
             Timer.set_level(Level.Off)
+            print(f"[rank {rank}] stage=feasibility_step_start", flush=True)
             sim.step(cfg.timestep_fs)
+            print(f"[rank {rank}] stage=feasibility_step_done", flush=True)
             step_ctr["i"] = 1
 
     probe: RunOutcome = capture_oom(_probe)
@@ -217,6 +225,7 @@ def main() -> None:
             def _enable_timing():
                 in_timed["flag"] = True
                 Timer.set_level(Level.Basic)
+                print(f"[rank {rank}] stage=timed_start", flush=True)
 
             def one_step(_i: int) -> None:
                 s = step_ctr["i"]
@@ -242,6 +251,7 @@ def main() -> None:
 
         timing = capture_oom(_time)
         loop = timing.payload
+        print(f"[rank {rank}] stage=timed_done status={timing.status}", flush=True)
         if timing.status == "ok":
             my_peak = max(my_peak, peak_mem_mb())
 
