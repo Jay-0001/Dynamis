@@ -69,7 +69,8 @@ elif [ -n "$(squeue -h -u "${USER:-$(id -un)}" -n mace-r3-strong64k-32g 2>/dev/n
 else
     if [ "$MODE" = --submit ]; then exp2_check_venv; test -s "$CH4" || { echo "Missing XYZ: $CH4" >&2; exit 1; }; fi
     export EXP2_MACE_FAMILY=off
-    EXP2_MACE_LAUNCH_TIMEOUT_S=1200 "$SCRIPT_DIR/sbatch_submit.sh" --nodes=8 --time=00:30:00 --job-name="mace-r3-strong64k-32g" \
+    EXP2_MACE_LAUNCH_TIMEOUT_S=1200 "$SCRIPT_DIR/sbatch_submit.sh" --nodes=8 --time=00:30:00 \
+        --export=ALL,EXP2_MACE_LAUNCH_TIMEOUT_S=1200 --job-name="mace-r3-strong64k-32g" \
         "$SCRIPT_DIR/run_mace_multi_node.sbatch" "$CH4" strong "strong64k_${RUN_SUFFIX}" 10 50
 fi
 

@@ -16,7 +16,9 @@ The 64K/32 GPU first-pass result was an outlier, and its recovery job produced
 no replacement measurement after 90 minutes. A third attempt is a diagnostic
 choice, not a routine gap fill. Inspect rank traces and the 246667 log before
 opting in. The optional r3 job has a 20-minute external launch timeout and a
-30-minute Slurm limit, so a stalled feasibility step does not consume hours.
+30-minute Slurm limit, explicitly exported into the job. Slurm's limit bounds
+allocated run time; time spent pending in the queue is separate and unbounded.
+The 10 warmup + 50 timed MD steps remain consistent with the shared protocol.
 
 The 4.10M CH4/O2 hero is not required for the MACE-specific final comparison;
 2.05M/32 GPU has already completed. Record job 246670's final state but do not
