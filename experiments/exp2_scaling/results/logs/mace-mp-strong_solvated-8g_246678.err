@@ -1,0 +1,173 @@
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_script.py:1488: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/calculators/foundations_models.py:297: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  return torch.load(model_path, map_location=device)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/jit/_serialization.py:176: DeprecationWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/mace/modules/models.py:86: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.detach().clone() or sourceTensor.detach().clone().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  "atomic_numbers", torch.tensor(atomic_numbers, dtype=torch.int64)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+/mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: FutureWarning: `torch.distributed.all_gather_into_tensor` is deprecated. Please use `torch.distributed.all_gather_single` instead.
+  return func(*args, **kwargs)
+[rank7]:[W1208 04:29:44.762609555 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 3 while trying to map 20971520 bytes (free: 172621824, total: 197568495616).
+[rank6]:[W1208 04:30:07.199554911 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 2 while trying to map 20971520 bytes (free: 12845056, total: 197568495616).
+[rank4]:[W1208 04:30:07.520976670 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 222494720, total: 197568495616).
+[rank5]:[W1208 04:30:08.940195022 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 21168128, total: 197568495616).
+[rank7]:[W1208 04:30:25.507637486 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 3 while trying to map 20971520 bytes (free: 177602560, total: 197568495616).
+[rank4]:[W1208 04:30:35.653731384 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 225312768, total: 197568495616).
+[rank6]:[W1208 04:30:36.347593611 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 2 while trying to map 20971520 bytes (free: 16711680, total: 197568495616).
+[rank5]:[W1208 04:30:37.727318998 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 24051712, total: 197568495616).
+[rank3]:[W1208 04:30:38.128183127 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 3 while trying to map 20971520 bytes (free: 289210368, total: 197568495616).
+[rank2]:[W1208 04:30:39.653772583 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 2 while trying to map 20971520 bytes (free: 26083328, total: 197568495616).
+[rank0]:[W1208 04:30:45.855682012 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 513081344, total: 197568495616).
+[rank1]:[W1208 04:30:46.184680536 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 27459584, total: 197568495616).
+[rank3]:[W1208 04:31:04.345532152 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 3 while trying to map 20971520 bytes (free: 292290560, total: 197568495616).
+[rank2]:[W1208 04:31:07.273935136 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 2 while trying to map 20971520 bytes (free: 28901376, total: 197568495616).
+[rank0]:[W1208 04:31:19.649763105 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 494927872, total: 197568495616).
+[rank1]:[W1208 04:31:20.879167582 CUDACachingAllocator.cpp:508] expandable_segments: memory mapping failed with OOM on device 1 while trying to map 20971520 bytes (free: 30932992, total: 197568495616).
+[W1208 04:31:29.185574714 TCPStore.cpp:115] [c10d] recvVector failed on SocketImpl(fd=63, addr=[b3-35-s1-dgx-03-c16.cm.cluster]:48084, remote=[b3-33-s1-dgx-03-c14.cm.cluster]:29530): Failed to recv, got 0 bytes. Connection was likely closed. Did the remote server shutdown or crash?
+Exception raised from recvBytes at /__w/pytorch/pytorch/torch/csrc/distributed/c10d/Utils.hpp:787 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xc8 (0xffff45b5e158 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #1: c10::DistError::DistError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x78 (0xffff45b5ed48 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #2: c10::DistNetworkError::DistNetworkError(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0x78 (0xffff45b5f0c8 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libc10.so)
+frame #3: <unknown function> + 0x70b7554 (0xffff634c7554 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #4: <unknown function> + 0x70bb590 (0xffff634cb590 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #5: c10d::TCPStore::compareSet(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&, std::vector<unsigned char, std::allocator<unsigned char> > const&) + 0x114 (0xffff634d04e4 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so)
+frame #6: <unknown function> + 0x11ef014 (0xffff687df014 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #7: <unknown function> + 0x627784 (0xffff67c17784 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/lib/python3.12/site-packages/torch/lib/libtorch_python.so)
+frame #8: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python() [0x50401c]
+frame #9: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python() [0x4c7f7c]
+frame #10: _PyEval_EvalFrameDefault + 0x3f2c (0x567b20 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #11: _PyObject_Call_Prepend + 0xc4 (0x4c5934 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #12: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python() [0x5295d0]
+frame #13: PyObject_Call + 0x6c (0x4c633c in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #14: _PyEval_EvalFrameDefault + 0x3f2c (0x567b20 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #15: PyEval_EvalCode + 0x130 (0x5627e4 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #16: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python() [0x59b994]
+frame #17: /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python() [0x680404]
+frame #18: _PyRun_SimpleFileObject + 0x194 (0x67ffd8 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #19: _PyRun_AnyFileObject + 0x54 (0x67fda4 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #20: Py_RunMain + 0x2dc (0x68adac in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #21: Py_BytesMain + 0x28 (0x68a968 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+frame #22: <unknown function> + 0x284c4 (0xfffff7c884c4 in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #23: __libc_start_main + 0x98 (0xfffff7c88598 in /usr/lib/aarch64-linux-gnu/libc.so.6)
+frame #24: _start + 0x30 (0x5f5fb0 in /mnt/home/jsaravanan/Dynamis/.venv-mace-exp2-local-cuda/bin/python)
+
+W1208 04:31:29.076000 1772365 torch/distributed/elastic/rendezvous/dynamic_rendezvous.py:1298] The node 'b3-35-s1-dgx-03-c16.cm.cluster_1772365_0' has failed to shutdown the rendezvous '246678' due to an error of type RendezvousConnectionError.

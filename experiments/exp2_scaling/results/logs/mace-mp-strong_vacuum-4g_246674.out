@@ -1,0 +1,55 @@
+MACE E2E: xyz=/mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/2w49/2w49_vacuum_openmm.xyz family=mp model=/mnt/home/jsaravanan/.cache/mace/mace-mpa-0-medium.model W=4 study=strong tag=strong_vacuum_initial
+MACE stage=launch time=2026-12-08T04:19:40+00:00 job=246674
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+[rank 2] stage=model_load_start[rank 3] stage=model_load_start
+
+[rank 1] stage=model_load_start[rank 0] stage=model_load_start
+
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+[rank 3] stage=model_load_done
+[rank 3] stage=xyz_load_start
+[rank 3] stage=xyz_load_done
+[rank 3] stage=setup_start
+[rank 2] stage=model_load_done
+[rank 2] stage=xyz_load_start
+[rank 2] stage=xyz_load_done
+[rank 2] stage=setup_start
+[rank 0] stage=model_load_done
+[rank 0] stage=xyz_load_start
+[rank 1] stage=model_load_done
+[rank 1] stage=xyz_load_start
+[rank 0] stage=xyz_load_done
+[rank 0] run_id=mace_mpa_medium_gpudirect_strong_138136atoms_4gpu_strong_vacuum_initial model=mace_mpa_medium checkpoint=/mnt/home/jsaravanan/.cache/mace/mace-mpa-0-medium.model precision=float32-no-tf32 cueq=True exchanger=gpudirect W=4 nodes=1 atoms=138136 (34534/GPU) scalable_halo=True
+[rank 0] cell=[[104.98507690429688, 0.0, 0.0], [0.0, 178.02114868164062, 0.0], [0.0, 0.0, 518.5594482421875]] pbc=[True, True, True]
+[rank 0] stage=setup_start
+[rank 1] stage=xyz_load_done
+[rank 1] stage=setup_start
+NCCL version 2.29.7+cuda13.2
+[rank 2] stage=setup_done
+[rank 3] stage=setup_done[rank 2] stage=feasibility_step_start
+
+[rank 1] stage=setup_done[rank 3] stage=feasibility_step_start
+
+[rank 0] stage=setup_done
+[rank 1] stage=feasibility_step_start
+[rank 0] stage=feasibility_step_start
+[rank 2] stage=feasibility_step_done
+[rank 3] stage=feasibility_step_done
+[rank 0] stage=feasibility_step_done
+[rank 1] stage=feasibility_step_done
+[rank 2] stage=timed_start[rank 3] stage=timed_start[rank 0] stage=timed_start[rank 1] stage=timed_start
+
+
+
+[rank 2] stage=timed_done status=ok[rank 3] stage=timed_done status=ok
+
+[rank 0] stage=timed_done status=ok[rank 1] stage=timed_done status=ok
+
+[rank 0] wrote /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/strong/mace_mpa_medium_gpudirect_strong_138136atoms_4gpu_strong_vacuum_initial/result.json  status=ok  use_fabric=True  cueq=True  sps=7.234880729987824  peakMB=53261.00048828125  T=219.88880361913667
+MACE stage=exit time=2026-12-08T04:23:22+00:00 status=0 job=246674
