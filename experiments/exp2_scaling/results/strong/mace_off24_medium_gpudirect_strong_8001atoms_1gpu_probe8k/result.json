@@ -1,0 +1,69 @@
+{
+  "atoms_per_gpu": 8001.0,
+  "box_angstrom": 59.99999999999995,
+  "dataset_file": "ch4_8001_splited.xyz",
+  "elapsed_s": 3.781173951923847,
+  "engine": "dynamis",
+  "env": {
+    "cuequivariance_torch": "0.11.1",
+    "mace": "0.3.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.13.0+cu130"
+  },
+  "error": null,
+  "exchanger": "gpudirect",
+  "exit_code": null,
+  "friction_inv_fs": 0.01,
+  "ghost_atoms_per_rank": [
+    0
+  ],
+  "git_commit": "0f39153",
+  "gpus_per_node": 4,
+  "hostnames": [
+    "b3-12-s1-dgx-03-c02"
+  ],
+  "integrator": "langevin",
+  "local_atoms_per_rank": [
+    8001
+  ],
+  "max_num_neighbors": null,
+  "mean_temperature_k": 1044.7686764252628,
+  "metrics": {
+    "checkpoint_sha256": "e5ccf5837f685899811a68754e7c994393bfd1a81720393b03c643b46c70bc69",
+    "checkpoint_spec": "/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model",
+    "cuda_matmul_allow_tf32": false,
+    "cudnn_allow_tf32": false,
+    "cueq_enabled": true,
+    "float32_matmul_precision": "highest",
+    "model_cutoff_angstrom": 6.0,
+    "model_family": "off",
+    "nvidia_tf32_override": "0"
+  },
+  "model": "mace_off24_medium",
+  "nodes": 1,
+  "ns_per_day": 0.02285004633443008,
+  "num_atoms": 8001,
+  "partition_algorithm": "sfc_morton",
+  "peak_mem_mb_max": 6396.56787109375,
+  "peak_mem_mb_per_rank": [
+    6396.56787109375
+  ],
+  "precision": "float32-no-tf32-cueq",
+  "run_id": "mace_off24_medium_gpudirect_strong_8001atoms_1gpu_probe8k",
+  "scalable_halo": true,
+  "schema_version": "1.0",
+  "slurm_job_id": "246379",
+  "status": "ok",
+  "steps_per_sec": 0.528936257741437,
+  "study": "strong",
+  "tag": "probe8k",
+  "temperature_k": 300.0,
+  "timed_steps": 2,
+  "timestamp": "2026-12-07T18:55:41Z",
+  "timestep_fs": 0.5,
+  "timings_dir": "timings",
+  "use_fabric": false,
+  "warmup_steps": 1,
+  "world_size": 1
+}
