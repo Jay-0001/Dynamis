@@ -1,0 +1,95 @@
+MACE E2E: xyz=/mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/apoa1/apoa1_vacuum_openmm.xyz family=off model=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model nodes=2 W=8
+MACE stage=launch time=2026-12-08T04:31:41+00:00 job=246696
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+Initializing distributed environment...
+[rank 4] stage=model_load_start
+[rank 3] stage=model_load_start
+[rank 5] stage=model_load_start
+[rank 2] stage=model_load_start
+[rank 6] stage=model_load_start
+[rank 7] stage=model_load_start
+[rank 1] stage=model_load_start
+[rank 0] stage=model_load_start
+[rank 0] stage=model_load_done
+[rank 0] stage=xyz_load_start
+[rank 0] stage=xyz_load_done
+[rank 0] run_id=mace_off24_medium_gpudirect_strong_92224atoms_8gpu_strong_apoa1_initial model=mace_off24_medium checkpoint=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model precision=float32-no-tf32 cueq=True exchanger=gpudirect W=8 nodes=2 atoms=92224 (11528/GPU) scalable_halo=True
+[rank 0] cell=[[108.86100006103516, 0.0, 0.0], [0.0, 108.86100006103516, 0.0], [0.0, 0.0, 108.86100006103516]] pbc=[True, True, True]
+[rank 0] stage=setup_start
+NCCL version 2.29.7+cuda13.2
+[rank 1] stage=model_load_done
+[rank 1] stage=xyz_load_start
+[rank 1] stage=xyz_load_done
+[rank 1] stage=setup_start
+[rank 2] stage=model_load_done
+[rank 2] stage=xyz_load_start
+[rank 2] stage=xyz_load_done
+[rank 2] stage=setup_start
+[rank 3] stage=model_load_done
+[rank 3] stage=xyz_load_start
+[rank 3] stage=xyz_load_done
+[rank 3] stage=setup_start
+[rank 4] stage=model_load_done
+[rank 4] stage=xyz_load_start
+[rank 4] stage=xyz_load_done
+[rank 4] stage=setup_start
+[rank 5] stage=model_load_done
+[rank 5] stage=xyz_load_start
+[rank 5] stage=xyz_load_done
+[rank 5] stage=setup_start
+[rank 6] stage=model_load_done
+[rank 6] stage=xyz_load_start
+[rank 6] stage=xyz_load_done
+[rank 6] stage=setup_start
+[rank 7] stage=model_load_done
+[rank 7] stage=xyz_load_start
+[rank 7] stage=xyz_load_done
+[rank 7] stage=setup_start
+[rank 2] stage=setup_done[rank 3] stage=setup_done
+
+[rank 2] stage=feasibility_step_start[rank 3] stage=feasibility_step_start
+
+[rank 5] stage=setup_done
+[rank 5] stage=feasibility_step_start
+[rank 4] stage=setup_done
+[rank 4] stage=feasibility_step_start
+[rank 1] stage=setup_done
+[rank 7] stage=setup_done
+[rank 0] stage=setup_done
+[rank 1] stage=feasibility_step_start
+[rank 0] stage=feasibility_step_start
+[rank 6] stage=setup_done[rank 7] stage=feasibility_step_start
+
+[rank 6] stage=feasibility_step_start
+[rank 4] stage=feasibility_step_done
+[rank 3] stage=feasibility_step_done[rank 2] stage=feasibility_step_done
+
+[rank 5] stage=feasibility_step_done
+[rank 6] stage=feasibility_step_done
+[rank 7] stage=feasibility_step_done
+[rank 1] stage=feasibility_step_done
+[rank 0] stage=feasibility_step_done
+[rank 3] stage=timed_start[rank 2] stage=timed_start
+
+[rank 1] stage=timed_start[rank 0] stage=timed_start
+
+[rank 5] stage=timed_start[rank 4] stage=timed_start
+
+[rank 7] stage=timed_start[rank 6] stage=timed_start
+
+[rank 5] stage=timed_done status=ok[rank 4] stage=timed_done status=ok
+
+[rank 3] stage=timed_done status=ok[rank 2] stage=timed_done status=ok
+
+[rank 0] stage=timed_done status=ok[rank 1] stage=timed_done status=ok
+
+[rank 7] stage=timed_done status=ok
+[rank 6] stage=timed_done status=ok
+[rank 0] wrote /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/strong/mace_off24_medium_gpudirect_strong_92224atoms_8gpu_strong_apoa1_initial/result.json  status=ok  use_fabric=True  cueq=True  sps=19.05403915108371  peakMB=20963.9150390625  T=212.62231164785538
+MACE stage=exit time=2026-12-08T04:34:14+00:00 status=0 job=246696

@@ -1,0 +1,18 @@
+MACE E2E: xyz=/mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/apoa1/apoa1_vacuum_openmm.xyz family=off model=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model W=1 study=strong tag=strong_apoa1_initial
+MACE stage=launch time=2026-12-08T04:23:40+00:00 job=246693
+Initializing distributed environment...
+[rank 0] stage=model_load_start
+[rank 0] stage=model_load_done
+[rank 0] stage=xyz_load_start
+[rank 0] stage=xyz_load_done
+[rank 0] run_id=mace_off24_medium_gpudirect_strong_92224atoms_1gpu_strong_apoa1_initial model=mace_off24_medium checkpoint=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model precision=float32-no-tf32 cueq=True exchanger=gpudirect W=1 nodes=1 atoms=92224 (92224/GPU) scalable_halo=True
+[rank 0] cell=[[108.86100006103516, 0.0, 0.0], [0.0, 108.86100006103516, 0.0], [0.0, 0.0, 108.86100006103516]] pbc=[True, True, True]
+[rank 0] stage=setup_start
+[rank 0] stage=setup_done
+[rank 0] stage=feasibility_step_start
+[rank 0] stage=feasibility_step_done
+[rank 0] stage=timed_start
+[rank 0] stage=timed_done status=ok
+NCCL version 2.29.7+cuda13.2
+[rank 0] wrote /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/strong/mace_off24_medium_gpudirect_strong_92224atoms_1gpu_strong_apoa1_initial/result.json  status=ok  use_fabric=False  cueq=True  sps=3.339438101568546  peakMB=147926.79345703125  T=211.87438934381078
+MACE stage=exit time=2026-12-08T04:26:31+00:00 status=0 job=246693
