@@ -17,6 +17,9 @@ results_local_cuda/strong/*
 !results_local_cuda/strong/*/
 results_local_cuda/strong/*/*
 !results_local_cuda/strong/*/result.json
+!results_local_cuda/strong/*/timings/
+results_local_cuda/strong/*/timings/*
+!results_local_cuda/strong/*/timings/timing_rank*.jsonl.gz
 cluster.local.env
 __pycache__/
 *.pyc
