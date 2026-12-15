@@ -1,0 +1,2 @@
+/mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/../exp_datasets/zenodo/apoa1/apoa1_vacuum_openmm.xyz: atoms=92224 elements=[1, 6, 7, 8, 15, 16] supported=[1, 6, 7, 8, 9, 15, 16, 17, 35, 53]
+Wrote representative parity input: /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results/probes/apoa1_off24_verify512.xyz (512 atoms)

@@ -1,0 +1,75 @@
+MACE CuEq parity: family=mp model=/mnt/home/jsaravanan/.cache/mace/mace-mpa-0-medium.model input=/mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results/probes/2w49_vacuum_mpa_verify512.xyz output=/mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/probes/mace_mp_250379
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+============================================================
+Standalone MACE Reference Artifact
+============================================================
+system: 2w49_vacuum_mpa_verify512
+source_path: /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results/probes/2w49_vacuum_mpa_verify512.xyz
+num_atoms: 512
+model_family: mp
+model_name: /mnt/home/jsaravanan/.cache/mace/mace-mpa-0-medium.model
+head_name: default
+enable_cueq: True
+cutoff: 6.0
+artifact_version: 3
+calculator_energy: -3143.989013671875
+core_model_energy: -3143.990966796875
+calculator_minus_core_model_energy: 0.001953125
+calculator_minus_core_model_force_mae: 7.759848017485638e-07
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Initializing distributed environment...
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Initializing distributed environment...
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+NCCL version 2.29.7+cuda13.2
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+============================================================
+Dynamis MACE Explicit-Graph Experiment
+============================================================
+system: 2w49_vacuum_mpa_verify512
+source_path: /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results/probes/2w49_vacuum_mpa_verify512.xyz
+num_atoms: 512
+model: {'model_family': 'mp', 'model_name': '/mnt/home/jsaravanan/.cache/mace/mace-mpa-0-medium.model', 'head_name': 'default', 'enable_cueq': True}
+mismatch_classification: parity_ok
+
+------------------------------------------------------------
+Parity
+------------------------------------------------------------
+distributed_energy: -30.33488941192627
+summed_owned_local_energy: -30.33488941192627
+explicit_dynamis_graph_energy: -30.334889445645118
+calculator_mace_energy: -30.33488237884834
+core_model_mace_energy: -30.334901223639747
+distributed_minus_explicit_energy: 3.37188481580597e-08
+distributed_minus_calculator_energy: -7.03307792804253e-06
+distributed_minus_core_model_energy: 1.1811713477527519e-05
+explicit_energy_abs_error: 3.37188481580597e-08
+calculator_energy_abs_error: 7.03307792804253e-06
+core_model_energy_abs_error: 1.1811713477527519e-05
+explicit_energy_abs_error_per_atom: 6.585712530871035e-11
+calculator_energy_abs_error_per_atom: 1.3736480328208067e-08
+core_model_energy_abs_error_per_atom: 2.3069752885795936e-08
+explicit_force_mae: 1.3033914392224233e-08
+explicit_force_max_abs: 1.1356314644217491e-07
+calculator_force_mae: 1.268549443267375e-08
+calculator_force_max_abs: 1.1827796697616577e-07
+core_model_force_mae: 1.283553885400579e-08
+core_model_force_max_abs: 1.2479722499847412e-07
+explicit_energy_close: True
+explicit_forces_close: True
+explicit_edge_count: 26462
+core_model_edge_count: 26462
+calculator_minus_core_model_energy: 1.884479140625e-05
+calculator_minus_core_model_force_mae: 7.487115122366436e-09
+calculator_minus_core_model_force_max_abs: 7.332491773366928e-08
+
+------------------------------------------------------------
+Per-Rank
+------------------------------------------------------------
+rank 0: local_atoms=256, owned_local_energy=-15.303311347961426
+rank 1: local_atoms=256, owned_local_energy=-15.031578063964844
+PASS: /mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/probes/mace_mp_250379/distributed.json

@@ -1,0 +1,70 @@
+MACE CuEq parity: family=off model=/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model input=/mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/ch4_o2/ch4_8001_splited.xyz mode=diagnostic output=/mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/probes/mace_off_250401
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+============================================================
+Standalone MACE Reference Artifact
+============================================================
+system: ch4_8001_splited
+source_path: /mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/ch4_o2/ch4_8001_splited.xyz
+num_atoms: 8001
+model_family: off
+model_name: /mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model
+head_name: default
+enable_cueq: True
+cutoff: 6.0
+artifact_version: 3
+calculator_energy: -8255995.5
+core_model_energy: -8255990.5
+calculator_minus_core_model_energy: -5.0
+calculator_minus_core_model_force_mae: 2.552049807036383e-07
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Initializing distributed environment...
+precision: {'policy': 'no_tf32', 'cuda_matmul_allow_tf32': False, 'cudnn_allow_tf32': False, 'float32_matmul_precision': 'highest', 'NVIDIA_TF32_OVERRIDE': '0'}
+Initializing distributed environment...
+NCCL version 2.29.7+cuda13.2
+============================================================
+Dynamis MACE Explicit-Graph Experiment
+============================================================
+system: ch4_8001_splited
+source_path: /mnt/home/jsaravanan/Dynamis/experiments/exp_datasets/zenodo/ch4_o2/ch4_8001_splited.xyz
+num_atoms: 8001
+model: {'model_family': 'off', 'model_name': '/mnt/home/jsaravanan/.cache/mace/MACE-OFF24_medium.model', 'head_name': 'default', 'enable_cueq': True}
+mismatch_classification: parity_ok
+
+------------------------------------------------------------
+Parity
+------------------------------------------------------------
+distributed_energy: -79658.51171875
+summed_owned_local_energy: -79658.51171875
+explicit_dynamis_graph_energy: -79658.3672874656
+calculator_mace_energy: -79658.2466808006
+core_model_mace_energy: -79658.1984381346
+distributed_minus_explicit_energy: -0.14443128439597785
+distributed_minus_calculator_energy: -0.2650379494007211
+distributed_minus_core_model_energy: -0.3132806154026184
+explicit_energy_abs_error: 0.14443128439597785
+calculator_energy_abs_error: 0.2650379494007211
+core_model_energy_abs_error: 0.3132806154026184
+explicit_energy_abs_error_per_atom: 1.805165409273564e-05
+calculator_energy_abs_error_per_atom: 3.31256029747183e-05
+core_model_energy_abs_error_per_atom: 3.915518252751136e-05
+explicit_force_mae: 3.462600206560751e-09
+explicit_force_max_abs: 5.448237061500549e-08
+calculator_force_mae: 3.4614164867718955e-09
+calculator_force_max_abs: 5.541369318962097e-08
+core_model_force_mae: 3.4972633677909926e-09
+core_model_force_max_abs: 5.8673322200775146e-08
+explicit_energy_close: True
+explicit_forces_close: True
+explicit_edge_count: 285874
+core_model_edge_count: 285874
+calculator_minus_core_model_energy: -0.048242666000000003
+calculator_minus_core_model_force_mae: 2.4623537291244133e-09
+calculator_minus_core_model_force_max_abs: 4.830818109512329e-08
+
+------------------------------------------------------------
+Per-Rank
+------------------------------------------------------------
+rank 0: local_atoms=4001, owned_local_energy=-40217.734375
+rank 1: local_atoms=4000, owned_local_energy=-39440.77734375
+PARITY parity_ok: energy_error=0.14443128439597785 energy_error_per_atom=1.805165409273564e-05 force_mae=3.462600206560751e-09 force_max_abs=5.448237061500549e-08 result=/mnt/home/jsaravanan/Dynamis/experiments/exp2_scaling/results_local_cuda/probes/mace_off_250401/distributed.json
