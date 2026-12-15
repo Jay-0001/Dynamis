@@ -41,6 +41,25 @@ therefore waives parity as a launch gate for performance measurements and record
 `metrics.parity_gate=waived_for_performance` in each result. These timings do not
 establish force/energy accuracy. Keep the same branch and venv for every cell.
 
+To compare OFF24 Medium and Medium MPA under the same conditions, submit four
+independent two-rank CuEq probes: the built-in 12-atom system and the same
+8,001-atom CH4/O2 XYZ for each checkpoint. TF32 is disabled in all four jobs.
+The default diagnostic mode saves `reference.json` and `distributed.json` even
+when strict energy parity fails, and prints the measured classification. A
+diagnostic job completing successfully means the comparison ran; inspect its
+`mismatch_classification` before treating parity as passed. `--strict` restores
+the existing nonzero exit on a mismatch.
+
+```bash
+cd ~/Dynamis/experiments/exp2_scaling
+bash scripts/submit_mace_parity_matrix.sh --dry-run
+bash scripts/submit_mace_parity_matrix.sh --submit
+# Or: bash scripts/submit_mace_parity_matrix.sh --submit --strict
+```
+
+Each job writes to `results_local_cuda/probes/mace_<family>_<jobid>/` and has
+separate Slurm logs in `results/logs/mace-parity-<family>-<case>_<jobid>.*`.
+
 `submit_mace_ch4_campaign.sh` submits 46 independent jobs: strong 8K/64K/256K/
 1.02M, four weak-scaling ladders (16K, 32K, 64K, 128K per GPU), and 2.05M/
 4.10M 32-GPU large cells. It excludes the 10M ORB-only hero. Wall limits are
