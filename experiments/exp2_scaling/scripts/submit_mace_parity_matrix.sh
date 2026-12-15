@@ -5,6 +5,9 @@
 set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$SCRIPT_DIR/_mace_lib.sh"
+# Keep the two campaign checkpoints distinct even if a previous shell session
+# set a one-off model override for a different experiment.
+unset EXP2_MACE_MODEL
 
 MODE=--dry-run
 PARITY_MODE=diagnostic
